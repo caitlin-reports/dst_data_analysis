@@ -1,0 +1,1145 @@
+---
+title: "deep south today data test"
+author: "caitlin thompson"
+date: 7/12/2026
+format: 
+  html:
+    theme: cosmo
+    toc: true
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+
+```{r}
+
+library (tidyverse)
+library (readxl)
+library (janitor)
+
+raw_data <- read_excel("2024-2025ReportCardData (1).xlsx")
+
+
+```
+
+#Cleaning the data & prepping for analysis
+
+```{r}
+
+#standardizing column names, making everything lower case
+
+clean_data <- raw_data |> 
+  clean_names () |>
+  mutate(across(where(is.character),tolower))
+
+```
+
+
+```{r}
+
+# I'm realizing as I look through the data that there are some columns with rogue % signs in some but not all cells. To prevent this from messing with things down the road, I'm going to remove them. But I'm going to add a pct to the column header to remind myself that these are percents. I started doing this manually with a rename() function and mutate() function, but it is a lot of columns, so I created a way to automate it with a helper function. AI helped write the regex for that.
+
+#| label: auto_fix_percentages 
+
+has_pct <- function (x) {
+  is.character(x) && any(str_detect(x, "%"), na.rm = TRUE)}
+                         
+  clean_data <- clean_data |> 
+    rename_with (~ paste0(.x, "_pct"), where(has_pct)& !any_of("subgroup")) |> 
+    mutate(across(ends_with("_pct"), parse_number))
+    
+```
+
+
+```{r}
+
+# I want to double check for any more symbols in number columns. 
+
+clean_data |> 
+  select(where(is.character))|>
+  unlist()|>
+  str_extract_all("[^0-9a-zA-Z\\s.-]") |>
+  unlist()|>
+  unique()
+  
+```
+
+
+There are values with n/a is already in columns that are text. The rest look like they're associated with the names of schools, I'm ok with leaving them -- at least for now.
+
+But first, some of columns that I expect to be numbers have a < and are therefore being read as characters. I want to double check whether these columns are numeric or characters. 
+
+```{r}
+
+glimpse(clean_data)
+
+```
+
+It does look like there are columns that I'd expect to be a number that are actually reading as text, likely because of the <. This will be a problem if I want to do any math, so I'm going to fix it. 
+
+```{r}
+
+# first, finding all the columns with a < and all the values. 
+
+clean_data |> 
+  select(where(is.character)) |> 
+  select(where(~any(str_detect(.x, "<"), na.rm=TRUE))) |> 
+  map(~ keep(.x, str_detect(.x, "<")) |> unique ())
+        
+
+```
+
+This tells me it's just <10 in columns that count the number of students. In that case, I'm going to make <10 into 0, so that I can get total student numbers. I will keep in mind that any sum is "at least X". I have already checked that there weren't any columns with "0" as a legitimate value before I changed anything. I used AI to help write the function (x) {} element of this code chunk.   
+
+```{r}
+
+#| label: fix_any_less_than_10_column
+
+has_less_than <- function (x) {
+  is.character(x) && any(str_detect(x, "<"), na.rm = TRUE)
+}
+
+clean_data <- clean_data |>
+  clean_names()|> 
+  
+mutate(
+  across(
+    where(has_less_than), 
+    ~ case_when (
+      str_detect(.x, "<10") ~ 0.0, 
+      TRUE ~ parse_number(.x)
+    )
+    
+  )
+)
+
+glimpse(clean_data)
+
+```
+
+Now let's deal with NAs. Some are in text columns and some are in numeric columns. I'm going to leave NAs in numeric columns but include na.rm = TRUE when calculating anything. I'm doing this because I don't want to make the value something that would mess with math. I'll have to come back to this and rethink if I want to do a ggplot though. 
+
+```{r}
+
+# getting rid of n/a in text columns.
+
+clean_data <- clean_data |> 
+  mutate (
+    across(
+    where(is.character), 
+    ~ if_else (is.na(.x) | .x %in% c("na", "n/a", "n / a"), "none", .x)
+    )
+  )
+
+```
+
+We need a better unique identifer than we have in the raw data. School number seems like it would be a unique identifier, but it's actually not -- there are multiple schools with the same school number. So we need to create one. I'm doing this by creating a new column for district_number-school_number that combine the two.
+
+```{r}
+
+# creating a unique identifier. 
+
+clean_data <- clean_data |> 
+  mutate (
+    unique_school_id = paste0(district_number, "-", school_number)
+  )
+
+# just checking it worked 
+clean_data |> 
+  select (district_number, school_number, unique_school_id) |> 
+  head(100)
+
+```
+
+I know at some point, I'm going to want to be able to group by elementary, junior high school, high school. So I'm going to parse the school name to see if it has "elementary", "junior high school," and "high school."
+
+Please note: there is probably a better way to do this using a separate list of schools. If I were doing this analysis for publication, I'd probably go the route of finding a list of schools at each grade level and joining it with this data using the school ID or school name. That way, we wouldn't be relying on school names alone, since there are some schools that do not indicate their grade level in the name.
+
+```{r}
+
+# | label: create_grade_level_column 
+
+clean_data <- clean_data |> 
+  mutate( 
+    grade_level = case_when (
+      str_detect(school_name, "district") ~ "district",
+      str_detect(school_name, "elementary|primary") ~ "elementary", 
+      str_detect(school_name, "junior high|middle|jr high") ~ "junior high", 
+      str_detect(school_name, "high") & !str_detect(school_name, "junior high") ~ "high", 
+      TRUE ~ "unknown"
+      
+    ))
+
+clean_data |> 
+  select(school_name, grade_level)|>
+  head(300)
+
+
+```
+
+```{r}
+
+# I just want to double check that schools labeled "unknown" aren't being excluded accidentally from other groups.
+
+unknown_grade_level <- clean_data |> 
+  filter (grade_level == "unknown") |> 
+  distinct(school_name)
+
+```
+
+```{r}
+
+# In general throughout this analysis, I am going to want to deal with schools, not district or statewide. So I'm going to create a data frame for that analysis.  
+
+school_level <- clean_data |>
+  filter (type == "school")
+
+```
+
+```{r}
+
+# But I do want an easy way to look statewide too
+
+state_level <- clean_data |>
+  filter (type == "state")
+
+```
+
+
+
+## Average proficiency percent 
+
+I want a way to judge a school’s success at getting students to proficiency across the subjects in this data -- math, science and English. This will give me an indicator of students' overall proficiency at each school. That will be useful when comparing schools or demographics to each other. 
+
+```{r}
+
+# I want to have a column for average_proficiency_pct that uses math_proficiency_pct, english_proficiency_pct and science_proficiency to come up with an average. 
+
+school_level <- school_level |> 
+  mutate(
+    average_proficiency_pct = (math_proficiency_pct + english_proficiency_pct + science_proficiency)/3 
+  )
+
+```
+
+A note about how I'm dealing with NAs here. If there is not a score for one of the three subjects included in the average, R will not produce an average. I'm ok with that for now, but we could approach it differently by having the code calculate the average for the subjects we do have. That would involve a different code chunk that uses the mean() function with na.rm=TRUE, rather than just doing the math manually as I've done here. However, I'd want to talk with my editor before making that call. So for now, I'm playing it safe and just calculating the average if we have percent proficiency values for each of the three subjects. 
+
+I would also want to check with a data editor that average proficiency is a good point of comparison here. 
+
+
+
+
+# Analysis: Finding low-performing schools 
+
+## Schools with low grades for all students 
+
+```{r}
+
+# I want to know how many schools are getting Ds and Fs for all students and which schools they are. 
+
+d_f_schools_all_students <- school_level |>
+  filter ( 
+    subgroup == "all",
+    grade %in% c("d", "f")
+    ) |> 
+  
+  select (unique_school_id, district_name, school_name, grade, grade_level) |>
+  arrange (unique_school_id, grade, school_name, district_name, grade_level) |>
+  distinct(unique_school_id, .keep_all = TRUE)
+
+print (d_f_schools_all_students)
+count(d_f_schools_all_students) 
+
+```
+
+## Total D & F per grade level 
+
+```{r}
+
+# I want to know how many schools at each level have a D or F.
+
+failing_schools_by_grade <- 
+d_f_schools_all_students |>
+
+group_by (grade_level) |> 
+  summarize (total_failing_schools = n_distinct(unique_school_id)) |> 
+  arrange (desc(total_failing_schools))
+
+print(failing_schools_by_grade)
+
+```
+
+Please note that if I were to do this for publication, it's likely there would be fewer unknowns because I would have used a list of schools, as discussed during the cleaning portion of the code.
+
+Now we want to know the percentage of schools in each grade level that are getting D's or F's. AI helped correct my attempt at this a bit. 
+
+```{r}
+
+# Percent of elementary schools with D or F
+
+elementary_failing_summary <- school_level |> 
+  filter (
+    grade_level == "elementary", 
+    subgroup == "all"
+  ) |> 
+  
+  summarize(
+    total_elementary = n_distinct(unique_school_id),
+
+  failing_elementary = n_distinct (unique_school_id[tolower(grade) %in% c("d", "f")])
+) |> 
+  
+  mutate (
+    percent_failing = (failing_elementary/total_elementary) * 100 
+  )
+
+print(elementary_failing_summary) 
+
+```
+
+
+```{r} 
+
+# Percent of junior schools with D or F
+
+junior_high_failing_summary <- school_level |> 
+  filter (
+    grade_level == "junior high", 
+    subgroup == "all"
+  ) |> 
+  
+  summarize(
+    total_junior_high = n_distinct(unique_school_id),
+
+  failing_junior_high = n_distinct (unique_school_id[tolower(grade) %in% c("d", "f")])
+) |> 
+  
+  mutate (
+    percent_failing = (failing_junior_high/total_junior_high) * 100 
+  )
+
+print(junior_high_failing_summary) 
+
+```
+
+```{r}
+
+# Percent of high schools with D or F
+
+high_failing_summary <- school_level |> 
+  filter (
+    grade_level == "high", 
+    subgroup == "all"
+  ) |> 
+  
+  summarize(
+    total_high = n_distinct(unique_school_id),
+
+  failing_high = n_distinct (unique_school_id[tolower(grade) %in% c("d", "f")])
+) |> 
+  
+  mutate (
+    percent_failing = (failing_high/total_high) * 100 
+  )
+
+print(high_failing_summary) 
+
+```
+
+```{r}
+
+# Percent of total schools with D or F
+
+total_failing_summary <- school_level |> 
+  filter (
+    subgroup == "all"
+  ) |> 
+  
+  summarize(
+    total_schools_failing = n_distinct(unique_school_id),
+
+  failing_schools = n_distinct (unique_school_id[tolower(grade) %in% c("d", "f")])
+) |> 
+  
+  mutate (
+    percent_failing = (failing_schools/total_schools_failing) * 100 
+  )
+
+print(total_failing_summary) 
+
+
+```
+
+
+## Districts where all schools are a D or F
+
+```{r}
+
+# Districts where all schools have a D or F.
+
+worst_districts <- school_level |> 
+  filter(
+    subgroup == "all", 
+    grade != "none", 
+    !is.na(grade)
+  )|> 
+  
+  group_by (district_number, district_name)|>
+  filter (all(grade %in% c("d", "f")))|> 
+  distinct (district_number, district_name)
+
+  print(worst_districts)
+  count(worst_districts)
+  
+```
+
+Note that some of these are schools where the district name and school name are the same and there is only one school in the district. We should not include those. That leaves us with two --yazoo city municipal school district and west bolivar consolidated school district.
+
+## High schools with the lowest percentage of kids proficient in math, english and science per type of school.
+
+```{r}
+
+# 25 high schools with the lowest math proficiency percents 
+
+bottom_25_high_math <- school_level|> 
+  filter (
+    subgroup == "all", 
+    grade_level == "high",
+    !is.na(math_proficiency_pct)
+  ) |> 
+  
+  arrange(math_proficiency_pct) |> 
+  select(unique_school_id, district_number, district_name, school_name, grade_level, math_proficiency_pct) |> 
+  
+  slice_head(n=25)
+
+
+```
+
+
+```{r}
+
+# 25 high schools with the lowest english proficiency percents 
+
+bottom_25_high_english <- school_level |> 
+  filter (
+    subgroup == "all", 
+    grade_level == "high",
+    !is.na(english_proficiency_pct)
+  ) |> 
+  
+  arrange(english_proficiency_pct) |> 
+  select(unique_school_id, district_number, district_name, school_name, grade_level, english_proficiency_pct) |> 
+  
+  slice_head(n=25)
+
+
+```
+
+
+```{r}
+
+# 25 high schools with the lowest science proficiency percents 
+
+bottom_25_high_science <- school_level |> 
+  filter (
+    subgroup == "all", 
+    grade_level == "high", 
+    !is.na(science_proficiency)
+  ) |> 
+  
+  arrange(science_proficiency) |> 
+  select(unique_school_id, district_number, district_name, school_name, grade_level, science_proficiency) |> 
+  
+  slice_head(n=25)
+
+```
+
+
+```{r}
+
+# Now I want to know if there are schools on all three lists -- i.e. 25 schools with lowest proficiency scores for each subject. To compare subject lists, I use an inner join.
+
+low_proficiency_high_schools <- bottom_25_high_math |> 
+  inner_join(bottom_25_high_english, by = c("unique_school_id", "district_number" , "district_name", "school_name", "grade_level")) |> 
+  inner_join(bottom_25_high_science, by = c("unique_school_id", "district_number", "district_name", "school_name", "grade_level")) |>
+
+select(unique_school_id, district_number, district_name, school_name, grade_level, math_proficiency_pct, english_proficiency_pct, science_proficiency)
+
+```
+
+This is my indicator that these schools have students who are struggling in all three subjects. That's a good reason to look at those schools specifically.
+
+## Junior high schools with the lowest percentage of kids proficient in math, english and science per type of school.
+
+```{r}
+
+# 25 junior high schools with the lowest math proficiency percents 
+
+bottom_25_junior_high_math <- school_level |> 
+  filter (
+    subgroup == "all", 
+    grade_level == "junior high",
+    !is.na(math_proficiency_pct)
+  ) |> 
+  
+  arrange(math_proficiency_pct) |> 
+  select(unique_school_id, district_number, district_name, school_name, grade_level, math_proficiency_pct) |> 
+  
+  slice_head(n=25)
+
+
+```
+
+
+```{r}
+
+# 25 junior high schools with the lowest english proficiency percents 
+
+bottom_25_junior_high_english <- school_level |> 
+  filter (
+    subgroup == "all", 
+    grade_level == "junior high",
+    !is.na(english_proficiency_pct)
+  ) |> 
+  
+  arrange(english_proficiency_pct) |> 
+  select(unique_school_id, district_number, district_name, school_name, grade_level, english_proficiency_pct) |> 
+  
+  slice_head(n=25)
+
+
+```
+
+
+```{r}
+
+# 25 junior high schools with the lowest science proficiency percents 
+
+bottom_25_junior_high_science <- school_level |> 
+  filter (
+    subgroup == "all", 
+    grade_level == "junior high",
+    !is.na(science_proficiency)
+  ) |> 
+  
+  arrange(science_proficiency) |> 
+  select(unique_school_id, district_number, district_name, school_name, grade_level, science_proficiency) |> 
+  
+  slice_head(n=25)
+
+```
+
+```{r}
+
+# Finding junior high schools on the lists of 25 schools with lowest proficiency scores for all three subjects. Again, using an inner join.
+
+low_proficiency_junior_high_schools <- bottom_25_junior_high_math |> 
+  inner_join(bottom_25_junior_high_english, by = c("unique_school_id", "district_number" , "district_name", "school_name", "grade_level")) |> 
+  inner_join(bottom_25_junior_high_science, by = c("unique_school_id", "district_number", "district_name", "school_name", "grade_level")) |>
+
+select(unique_school_id, district_number, district_name, school_name, grade_level, math_proficiency_pct, english_proficiency_pct, science_proficiency)
+
+```
+
+Again, this is an indicator that students at these schools are struggling across subjects. We should look at what's going on in these schools.
+
+## Elementary schools with the lowest percentage of kids proficient in math, english and science per type of school.
+
+```{r}
+
+# 25 elementary schools with the lowest math proficiency percents 
+
+bottom_25_elementary_math <- school_level |> 
+  filter (
+    subgroup == "all", 
+    grade_level == "elementary",
+    !is.na(math_proficiency_pct)
+  ) |> 
+  
+  arrange(math_proficiency_pct) |> 
+  select(unique_school_id, district_number, district_name, school_name, grade_level, math_proficiency_pct) |> 
+  
+  slice_head(n=25)
+
+
+```
+
+
+```{r}
+
+# 25 elementary schools with the lowest english proficiency percents 
+
+bottom_25_elementary_english <- school_level |> 
+  filter (
+    subgroup == "all", 
+    grade_level == "elementary",
+    !is.na(english_proficiency_pct)
+  ) |> 
+  
+  arrange(english_proficiency_pct) |> 
+  select(unique_school_id, district_number, district_name, school_name, grade_level, english_proficiency_pct) |> 
+  
+  slice_head(n=25)
+
+
+```
+
+
+```{r}
+
+# 25 elementary schools with the lowest science proficiency percents 
+
+bottom_25_elementary_science <- school_level |> 
+  filter (
+    subgroup == "all", 
+    grade_level == "elementary",
+    !is.na(science_proficiency)
+  ) |> 
+  
+  arrange(science_proficiency) |> 
+  select(unique_school_id, district_number, district_name, school_name, grade_level, science_proficiency) |> 
+  
+  slice_head(n=25)
+
+```
+
+```{r}
+
+# Finding elementary schools the lists of 25 schools with lowest proficiency scores for all three subjects. Again, using an inner join.
+
+low_proficiency_elementary_schools <- bottom_25_elementary_math |> 
+  inner_join(bottom_25_elementary_english, by = c("unique_school_id", "district_number" , "district_name", "school_name", "grade_level")) |> 
+  inner_join(bottom_25_elementary_science, by = c("unique_school_id", "district_number", "district_name", "school_name", "grade_level")) |>
+
+select(unique_school_id, district_number, district_name, school_name, grade_level, math_proficiency_pct, english_proficiency_pct, science_proficiency)
+
+```
+
+Once again, this gives us the schools that are on the list of 25 schools with lowest proficiency scores in all three subjects. 
+
+## Districts with students struggling across schools and subjects.
+
+Now I want to know if there are districts with at least one school from high school, junior high and elementary that are on the list of schools that have low proficiency across all three subjects.
+
+```{r}
+
+# I'm going to do this by first pulling the district names and district numbers from each low_proficiency list, and then doing another inner_join.
+
+districts_low_proficiency_across_grades <- low_proficiency_high_schools |> 
+  distinct(district_number, district_name) |> 
+  
+inner_join(low_proficiency_junior_high_schools |> 
+          distinct(district_number, district_name), 
+          by = c("district_number", "district_name")
+  ) |> 
+  
+inner_join (
+  low_proficiency_elementary_schools |> distinct(district_number, district_name),
+  by = c("district_number", "district_name")
+)
+
+
+```
+
+This is a good indicator that we should definitely focus on these three districts. These districts have a school at every level where students are in the bottom 25 schools for proficiency across all three subjects. 
+
+# Disparities 
+
+## Statewide 
+
+```{r}
+
+# I want to be able to calculate the relative risk for students with and without disabilities -- i.e. how much more likely students without disabilities are to score proficient or above, compared to students with disabilities. AI helped come up with a plan for the pivot longer and then pivot wider and debugged my code.
+
+state_disabilities_relative_risk <- state_level |> 
+  filter (subgroup %in% c("students with disabilities", "students without disabilities")) |>
+  select(subgroup, math_proficiency_pct, english_proficiency_pct) |>
+  
+  pivot_longer (
+    cols = ends_with("pct"),
+    names_to = "subject", 
+    values_to = "proficiency"
+  ) |>
+  
+  pivot_wider (
+    names_from = subgroup, 
+    values_from = proficiency
+  ) |>
+  
+  clean_names ()|> 
+  
+  mutate (
+    relative_risk = students_without_disabilities/ students_with_disabilities
+  ) 
+  
+print(state_disabilities_relative_risk)
+
+```
+
+
+## Low proficiency for students with disabilities 
+
+I want to know how many schools in each grade level report that less than half of their students with disabilities are proficient in English. 
+
+```{r}
+
+low_english_proficiency_disability_by_grade <- school_level|> 
+  filter (
+    subgroup == "students with disabilities", 
+    english_proficiency_pct < 25
+  ) |>
+  
+  group_by (grade_level) |>
+  summarize(
+    schools_under_25_pct = n_distinct(unique_school_id)
+  ) |>
+  
+  arrange(desc(schools_under_25_pct))|>
+  adorn_totals("row")
+
+
+print(low_english_proficiency_disability_by_grade)
+
+
+```
+
+Total = (530/855)*100 = 62% 
+Elementary schools = (221/395)*100 = 56%  
+Junior high = (137 /155) = 88% 
+High = (102/196) = 52%   
+
+## Students with and without disabilities -- High School
+
+I want to know about the schools with the biggest disparities between students with and without disabilities in math, English and science proficiency. Again, we're going to break this down by the grade level so that we're comparing like to like. 
+
+To do this, I'm going to pivot_wider so we can compare math scores with and without disabilities per school much more easily.
+
+I'm focusing here on high school. We could also calculate this for junior high and elementary school.
+
+```{r}
+
+# Ranking high schools with by biggest disparities between students with and without disabilities in math. 
+
+math_disability_disparity_high <- school_level |> 
+  filter(
+    grade_level == "high", 
+    subgroup %in% c("students with disabilities", "students without disabilities"), 
+    !is.na(math_proficiency_pct)
+  ) |> 
+  
+  select(unique_school_id, district_name, school_name, subgroup, math_proficiency_pct) |> 
+  pivot_wider (
+    names_from = subgroup, 
+    values_from = math_proficiency_pct 
+  ) |> 
+    
+    clean_names()|> 
+    
+    mutate(
+      proficiency_gap = students_without_disabilities-students_with_disabilities
+    ) |>
+  
+  arrange(desc(proficiency_gap))
+
+
+```
+
+
+```{r}
+
+# Ranking high schools with by biggest disparities between students with and without disabilities in english. 
+
+english_disability_disparity_high <- school_level |> 
+  filter(
+    grade_level == "high", 
+    subgroup %in% c("students with disabilities", "students without disabilities"), 
+    !is.na(english_proficiency_pct)
+  ) |> 
+  
+  select(unique_school_id, district_name, school_name, subgroup, english_proficiency_pct) |> 
+  pivot_wider (
+    names_from = subgroup, 
+    values_from = english_proficiency_pct 
+  ) |> 
+    
+    clean_names()|> 
+    
+    mutate(
+      proficiency_gap = students_without_disabilities-students_with_disabilities
+    ) |>
+  
+  arrange(desc(proficiency_gap))
+
+
+```
+
+
+```{r}
+
+# Ranking high schools with by biggest disparities between students with and without disabilities inscience. 
+
+science_disability_disparity_high <- school_level |> 
+  filter(
+    grade_level == "high", 
+    subgroup %in% c("students with disabilities", "students without disabilities"), 
+    !is.na(science_proficiency)
+  ) |> 
+  
+  select(unique_school_id, district_name, school_name, subgroup, science_proficiency) |> 
+  pivot_wider (
+    names_from = subgroup, 
+    values_from = science_proficiency 
+  ) |> 
+    
+    clean_names()|> 
+    
+    mutate(
+      proficiency_gap = students_without_disabilities-students_with_disabilities
+    ) |>
+  
+  arrange(desc(proficiency_gap))
+
+```
+
+
+Now I want a list of the disparities across subjects for all schools, all in one place. That way we can calculate average disparity across subjects and find the worst schools for students with disabilities, compared to their peers across subjects.
+
+I'm going to use an inner join using unique_school_id. 
+
+```{r}
+
+# This will give us a list of the schools that are in the schools with a disparity between students with and without a disability. FYI, before I do this join, I'm going to add the subject to each column, so it's easier to understand which percentage goes with which subject.
+
+worst_high_disability_disparities <- math_disability_disparity_high |> 
+  rename_with (
+    ~paste0("math_", .x),
+    c(students_with_disabilities, students_without_disabilities, proficiency_gap)
+    )|>
+   
+  inner_join(
+    english_disability_disparity_high|> 
+      rename_with(
+        ~paste0("english_", .x), 
+        c(students_with_disabilities, students_without_disabilities, proficiency_gap)),
+    by = c("unique_school_id", "district_name", "school_name")
+  ) |> 
+  
+  inner_join (
+    science_disability_disparity_high |>
+    rename_with(
+        ~paste0("science_", .x),
+        c(students_with_disabilities, students_without_disabilities, proficiency_gap)),
+    by = c("unique_school_id", "district_name", "school_name")
+  )
+
+
+```
+
+Now let's calculate the 25 schools with the highest average disparity between students with and without disabilities. These are the schools athat are the worst for students with disabilities in comparison to their peers. 
+ 
+
+```{r}
+
+# now I want to calculate the average disparity across subjects and find the 25 schools with the worst average disparities.
+
+worst_25_disability_disparity_high <- 
+  worst_high_disability_disparities |>
+mutate (
+  average_disparity = (math_proficiency_gap + english_proficiency_gap + science_proficiency_gap)/3
+) |> 
+
+arrange(desc(average_disparity)) |> 
+  slice_head (n=25)
+
+```
+
+
+These are the schools that are worst for students with disabilities, compared to their peers. 
+
+Note: this is not necessarily the schools that have the LOWEST proficiency percentages for students with disabilities. It is the schools with the worst scores in comparison with their peers, i.e. the schools where the disparity is the worst. 
+
+North Pontotoc High School is the school with the highest average disparity between the percentage of students with and without disabilities who score proficient or above, averaged for all three subjects. Let's calculate the relative risk, i.e. how many times more likely a student with disabilities is to score proficient, compared to their peer with disabilities for math.
+
+Relative risk: (% proficient without disabilities)/ (% proficient with disabilities) = 85.8/ 14.3 = 6 
+
+## Grades for schools with high disability disparity
+
+Out of curiosity, let's see what grades these schools have. Grades are given to a school based on the whole student population, so I'm curious if the schools with significant disparities still get good grades. That would point to an interesting accountability question about whether the grading system is masking poor outcomes for disabled students.
+
+To find that, I'm going to use a left_join using unique_school_id to match the grade to our list of schools with the worst disparities. 
+
+
+```{r}
+
+worst_25_disability_disparity_high_grades <- 
+  worst_25_disability_disparity_high |> 
+  
+  left_join (
+    clean_data |> 
+      filter(subgroup == "all") |> 
+      select (unique_school_id, grade), 
+      
+      by = "unique_school_id"
+    ) |> 
+  
+  select (
+    unique_school_id, district_name, school_name, grade, average_disparity, everything()
+  )
+
+```
+
+Wow ok that's an investigative finding! The schools with the highest disparities for students with disabilities generally receive good overall grades, masking significantly lower proficiency scores for students with disabilities.
+
+```{r}
+
+# Let's just double check that this applies to individual subjects too. Let's do math, and we could easily do this for English and science.
+
+math_disability_disparity_high_grades <- 
+ math_disability_disparity_high |> 
+  
+  left_join (
+    clean_data |> 
+      filter(subgroup == "all") |> 
+      select (unique_school_id, grade), 
+      
+      by = "unique_school_id"
+    ) |> 
+  
+  select (
+    unique_school_id, district_name, school_name, grade, proficiency_gap, everything()
+  ) |>
+
+arrange(desc(proficiency_gap)) |> 
+  slice_head (n=25)
+
+```
+
+```{r}
+
+# Now let's get the percentage of those top 25 that are getting A's or B's.
+
+math_disparity_ab_grades <- math_disability_disparity_high_grades |>
+  summarize (a_b_count = sum(tolower(grade) %in% c("a", "b"), na.rm = TRUE), 
+    total_schools = n(),
+    a_b_percentage = (a_b_count/total_schools)*100 
+    
+  )
+
+print(math_disparity_ab_grades)
+
+```
+
+We could repeat this for junior high and elementary schools and with subjects other than math.
+
+
+# Emergency License Teachers & Teachers Out Of Field
+
+Overarching question: Are high schools with a high percentage of teachers on emergency licenses performing worse, in terms of math, english and science proficiency? What about schools with a low percent of teachers teaching a subject that is out of their field?
+
+We're going to use the "percent_of_emergency_provisional_teachers" column and "percent_of_in_field_teachers" column.
+
+One challenge here: we don't know which teachers in which subjects have emergency licenses or are out of field. In light of that, we are going to compare these columns to average proficiency percentage column we created earlier that takes the mean of math, science and English proficiency percentages. 
+
+Since we don't know what subjects teachers out of field or on emergency licenses are in, we're going to look school-wide, so this average will be helpful. 
+
+## High schools
+
+```{r}
+
+# Now I want to see just high school
+
+high_school_proficiency <- school_level |> 
+  filter (
+    grade_level == "high",
+    subgroup == "all"
+  ) |>
+
+select (
+  unique_school_id, district_name, school_name, math_proficiency_pct, english_proficiency_pct, science_proficiency, average_proficiency_pct, everything()
+)
+
+```
+
+### Emergency provisional teachers 
+
+Now I want to know if there's a relationship between schools with the highest percent_of_emergency_provisional_teachers and the lowest average_proficiency_pct. 
+
+To get that, I'm going to calculate the correlation. Full disclosure: I am familiar with the cor() function in R and have used it before, but it's been a while, so I ran my code through AI to debug it and make sure I had the syntax right. I also did have to read up a bit to refresh my stats knowledge that's somewhere in my brain from college to remind me of what correlation coefficients mean, but a quick skim from my data journalism notes helped! 
+
+
+```{r}
+
+# Calculating the correlation between emergency provisional teachers & proficiency
+
+emergency_teacher_proficiency_correlation <- high_school_proficiency |> 
+  filter (
+    !is.na (percent_of_emergency_provisional_teachers),
+    !is.na (average_proficiency_pct)
+  ) |>
+  
+summarize(
+  correlation = cor(percent_of_emergency_provisional_teachers, average_proficiency_pct)
+)
+
+print (emergency_teacher_proficiency_correlation)
+
+```
+
+This means there's a pretty weak but slight negative correlation between the number emergency provisional teachers and overall proficiency.
+
+Fodder for a future investigation: It would be interesting to break this down by subject. Since we don't know what subjects emergency provisional teachers are teaching, it make it hard to do a direct comparison to the proficiency percent for that subject. We should try to get those specifics, so we can drill down on the impact in key subjects. 
+
+I could make a scatterplot here using the ggplot2 library. I have done this before in graduate school data journalism courses, but I haven't used it regularly since. I definitely should, and I have the foundation to perfect my knowledge of it!
+
+
+### Teachers in field 
+
+Teachers in field means that the teacher is teaching a subject for which they are certified.
+
+I want to see if there's a correlation between the number of teachers teaching a subject for which they are certified and the overall proficiency percentages.
+
+The same caveat exists here that we do not have a breakdown of certified teachers per subject, so we don't know if there are differences in the percent of teachers certified in a specific subject and how that relates to the proficiency percentages. That is ripe for further examination using other data.
+
+
+```{r}
+
+# Calculating the correlation between emergency provisional teachers & proficiency
+
+teacher_in_field_correlation <- high_school_proficiency |> 
+  filter (
+    !is.na (percent_of_in_field_teachers),
+    !is.na (average_proficiency_pct)
+  ) |>
+  
+summarize(
+  correlation = cor(percent_of_in_field_teachers, average_proficiency_pct)
+)
+
+print (teacher_in_field_correlation) 
+
+
+
+```
+
+This means there is a moderate positive correlation between the percentage of teachers who are credentialed in the field they teach and proficiency percentages. 
+
+Basically, this means that the higher the percentage of teachers credentialed in the field they're teaching, the higher the proficiency scores.
+
+# Comparisons and counting  
+
+```{r}
+
+# total schools 
+
+total_schools_count <- school_level |> 
+  summarize (total_unique_schools = n_distinct(unique_school_id))
+
+print(total_schools_count)
+
+
+```
+
+
+```{r}
+
+# total elementary
+
+total_elementary_count <- school_level |> 
+  filter (grade_level == "elementary") |>
+  summarize (total_elementary_schools = n_distinct(unique_school_id))
+
+print(total_elementary_count)
+
+
+
+```
+
+```{r}
+
+# total junior high
+
+total_junior_high_count <- school_level |> 
+  filter (grade_level == "junior high") |>
+  summarize (total_junior_high_schools = n_distinct(unique_school_id))
+
+print(total_junior_high_count)
+
+
+
+```
+ 
+```{r}
+
+# total high
+
+total_high_count <- school_level |> 
+  filter (grade_level == "high") |>
+  summarize (total_high_schools = n_distinct(unique_school_id))
+
+print(total_high_count)
+
+
+```
+
+
+## Jackson Public School District
+
+
+```{r}
+
+# number of elementary schools in Jackson Public School District.
+
+jackson_elementary_count <- school_level |> 
+  filter (
+    district_number == "2520", 
+    grade_level == "elementary"
+  ) |>
+  
+  summarize (
+    total_elementary_schools = n_distinct (unique_school_id)
+  )
+
+print(jackson_elementary_count)
+
+```
+
+
+```{r}
+
+jackson_junior_high_count <- school_level |> 
+  filter (
+    district_number == "2520", 
+    grade_level == "junior high"
+  ) |>
+  
+  summarize (
+    total_junior_high_schools = n_distinct (unique_school_id)
+  )
+
+print(jackson_junior_high_count)
+
+```
+
+```{r}
+
+# number of high schools in Jackson Public School District.
+
+jackson_high_count <- school_level |> 
+  filter (
+    district_number == "2520", 
+    grade_level == "high"
+  ) |>
+  
+  summarize (
+    total_high_schools = n_distinct (unique_school_id)
+  )
+
+print(jackson_high_count)
+
+```
+
+
+

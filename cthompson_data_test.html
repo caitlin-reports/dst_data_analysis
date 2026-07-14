@@ -1,0 +1,1975 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.4.553">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="caitlin thompson">
+<meta name="dcterms.date" content="2026-07-12">
+
+<title>deep south today data test</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="cthompson_data_test_files/libs/clipboard/clipboard.min.js"></script>
+<script src="cthompson_data_test_files/libs/quarto-html/quarto.js"></script>
+<script src="cthompson_data_test_files/libs/quarto-html/popper.min.js"></script>
+<script src="cthompson_data_test_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="cthompson_data_test_files/libs/quarto-html/anchor.min.js"></script>
+<link href="cthompson_data_test_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="cthompson_data_test_files/libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="cthompson_data_test_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="cthompson_data_test_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="cthompson_data_test_files/libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body>
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#average-proficiency-percent" id="toc-average-proficiency-percent" class="nav-link active" data-scroll-target="#average-proficiency-percent">Average proficiency percent</a></li>
+  <li><a href="#analysis-finding-low-performing-schools" id="toc-analysis-finding-low-performing-schools" class="nav-link" data-scroll-target="#analysis-finding-low-performing-schools">Analysis: Finding low-performing schools</a>
+  <ul class="collapse">
+  <li><a href="#schools-with-low-grades-for-all-students" id="toc-schools-with-low-grades-for-all-students" class="nav-link" data-scroll-target="#schools-with-low-grades-for-all-students">Schools with low grades for all students</a></li>
+  <li><a href="#total-d-f-per-grade-level" id="toc-total-d-f-per-grade-level" class="nav-link" data-scroll-target="#total-d-f-per-grade-level">Total D &amp; F per grade level</a></li>
+  <li><a href="#districts-where-all-schools-are-a-d-or-f" id="toc-districts-where-all-schools-are-a-d-or-f" class="nav-link" data-scroll-target="#districts-where-all-schools-are-a-d-or-f">Districts where all schools are a D or F</a></li>
+  <li><a href="#high-schools-with-the-lowest-percentage-of-kids-proficient-in-math-english-and-science-per-type-of-school." id="toc-high-schools-with-the-lowest-percentage-of-kids-proficient-in-math-english-and-science-per-type-of-school." class="nav-link" data-scroll-target="#high-schools-with-the-lowest-percentage-of-kids-proficient-in-math-english-and-science-per-type-of-school.">High schools with the lowest percentage of kids proficient in math, english and science per type of school.</a></li>
+  <li><a href="#junior-high-schools-with-the-lowest-percentage-of-kids-proficient-in-math-english-and-science-per-type-of-school." id="toc-junior-high-schools-with-the-lowest-percentage-of-kids-proficient-in-math-english-and-science-per-type-of-school." class="nav-link" data-scroll-target="#junior-high-schools-with-the-lowest-percentage-of-kids-proficient-in-math-english-and-science-per-type-of-school.">Junior high schools with the lowest percentage of kids proficient in math, english and science per type of school.</a></li>
+  <li><a href="#elementary-schools-with-the-lowest-percentage-of-kids-proficient-in-math-english-and-science-per-type-of-school." id="toc-elementary-schools-with-the-lowest-percentage-of-kids-proficient-in-math-english-and-science-per-type-of-school." class="nav-link" data-scroll-target="#elementary-schools-with-the-lowest-percentage-of-kids-proficient-in-math-english-and-science-per-type-of-school.">Elementary schools with the lowest percentage of kids proficient in math, english and science per type of school.</a></li>
+  <li><a href="#districts-with-students-struggling-across-schools-and-subjects." id="toc-districts-with-students-struggling-across-schools-and-subjects." class="nav-link" data-scroll-target="#districts-with-students-struggling-across-schools-and-subjects.">Districts with students struggling across schools and subjects.</a></li>
+  </ul></li>
+  <li><a href="#disparities" id="toc-disparities" class="nav-link" data-scroll-target="#disparities">Disparities</a>
+  <ul class="collapse">
+  <li><a href="#statewide" id="toc-statewide" class="nav-link" data-scroll-target="#statewide">Statewide</a></li>
+  <li><a href="#low-proficiency-for-students-with-disabilities" id="toc-low-proficiency-for-students-with-disabilities" class="nav-link" data-scroll-target="#low-proficiency-for-students-with-disabilities">Low proficiency for students with disabilities</a></li>
+  <li><a href="#students-with-and-without-disabilities-high-school" id="toc-students-with-and-without-disabilities-high-school" class="nav-link" data-scroll-target="#students-with-and-without-disabilities-high-school">Students with and without disabilities – High School</a></li>
+  <li><a href="#grades-for-schools-with-high-disability-disparity" id="toc-grades-for-schools-with-high-disability-disparity" class="nav-link" data-scroll-target="#grades-for-schools-with-high-disability-disparity">Grades for schools with high disability disparity</a></li>
+  </ul></li>
+  <li><a href="#emergency-license-teachers-teachers-out-of-field" id="toc-emergency-license-teachers-teachers-out-of-field" class="nav-link" data-scroll-target="#emergency-license-teachers-teachers-out-of-field">Emergency License Teachers &amp; Teachers Out Of Field</a>
+  <ul class="collapse">
+  <li><a href="#high-schools" id="toc-high-schools" class="nav-link" data-scroll-target="#high-schools">High schools</a>
+  <ul class="collapse">
+  <li><a href="#emergency-provisional-teachers" id="toc-emergency-provisional-teachers" class="nav-link" data-scroll-target="#emergency-provisional-teachers">Emergency provisional teachers</a></li>
+  <li><a href="#teachers-in-field" id="toc-teachers-in-field" class="nav-link" data-scroll-target="#teachers-in-field">Teachers in field</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#comparisons-and-counting" id="toc-comparisons-and-counting" class="nav-link" data-scroll-target="#comparisons-and-counting">Comparisons and counting</a>
+  <ul class="collapse">
+  <li><a href="#jackson-public-school-district" id="toc-jackson-public-school-district" class="nav-link" data-scroll-target="#jackson-public-school-district">Jackson Public School District</a></li>
+  </ul></li>
+  </ul>
+</nav>
+</div>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">deep south today data test</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>caitlin thompson </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">July 12, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span> (tidyverse)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span> (readxl)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span> (janitor)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>raw_data <span class="ot">&lt;-</span> <span class="fu">read_excel</span>(<span class="st">"/Users/caitlinnpr/Desktop/deep_south_today/data_test/2024-2025ReportCardData (1).xlsx"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>#Cleaning the data &amp; prepping for analysis</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">#standardizing column names, making everything lower case</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>clean_data <span class="ot">&lt;-</span> raw_data <span class="sc">|&gt;</span> </span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">clean_names</span> () <span class="sc">|&gt;</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">where</span>(is.character),tolower))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># I'm realizing as I look through the data that there are some columns with rogue % signs in some but not all cells. To prevent this from messing with things down the road, I'm going to remove them. But I'm going to add a pct to the column header to remind myself that these are percents. I started doing this manually with a rename() function and mutate() function, but it is a lot of columns, so I created a way to automate it with a helper function. AI helped write the regex for that.</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: auto_fix_percentages </span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>has_pct <span class="ot">&lt;-</span> <span class="cf">function</span> (x) {</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">is.character</span>(x) <span class="sc">&amp;&amp;</span> <span class="fu">any</span>(<span class="fu">str_detect</span>(x, <span class="st">"%"</span>), <span class="at">na.rm =</span> <span class="cn">TRUE</span>)}</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>                         </span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  clean_data <span class="ot">&lt;-</span> clean_data <span class="sc">|&gt;</span> </span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rename_with</span> (<span class="sc">~</span> <span class="fu">paste0</span>(.x, <span class="st">"_pct"</span>), <span class="fu">where</span>(has_pct)<span class="sc">&amp;</span> <span class="sc">!</span><span class="fu">any_of</span>(<span class="st">"subgroup"</span>)) <span class="sc">|&gt;</span> </span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">ends_with</span>(<span class="st">"_pct"</span>), parse_number))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># I want to double check for any more symbols in number columns. </span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>clean_data <span class="sc">|&gt;</span> </span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="fu">where</span>(is.character))<span class="sc">|&gt;</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">unlist</span>()<span class="sc">|&gt;</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">str_extract_all</span>(<span class="st">"[^0-9a-zA-Z</span><span class="sc">\\</span><span class="st">s.-]"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">unlist</span>()<span class="sc">|&gt;</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">unique</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] NA  "@" "/" "&amp;" "'" "," "&lt;"</code></pre>
+</div>
+</div>
+<p>There are values with n/a is already in columns that are text. The rest look like they’re associated with the names of schools, I’m ok with leaving them – at least for now.</p>
+<p>But first, some of columns that I expect to be numbers have a &lt; and are therefore being read as characters. I want to double check whether these columns are numeric or characters.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(clean_data)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rows: 18,823
+Columns: 131
+$ school_year                                                       &lt;dbl&gt; 2024…
+$ district_number                                                   &lt;dbl&gt; 0, 0…
+$ district_name                                                     &lt;chr&gt; "mis…
+$ school_number                                                     &lt;dbl&gt; 0, 0…
+$ school_name                                                       &lt;chr&gt; "mis…
+$ subgroup                                                          &lt;chr&gt; "all…
+$ grade                                                             &lt;chr&gt; NA, …
+$ type                                                              &lt;chr&gt; "sta…
+$ tsi_csi                                                           &lt;chr&gt; NA, …
+$ tsi_csi_detail_pct                                                &lt;dbl&gt; NA, …
+$ math_proficiency_pct                                              &lt;dbl&gt; 54.5…
+$ math_growth                                                       &lt;dbl&gt; 67.9…
+$ math_growth_lowest_25_percent                                     &lt;dbl&gt; 55.4…
+$ english_proficiency_pct                                           &lt;dbl&gt; 47.6…
+$ english_growth                                                    &lt;dbl&gt; 62.1…
+$ english_growth_lowest_25_percent                                  &lt;dbl&gt; 54.8…
+$ us_history_proficiency                                            &lt;dbl&gt; 69.8…
+$ science_proficiency                                               &lt;dbl&gt; 60.7…
+$ college_career_readiness                                          &lt;dbl&gt; 53.5…
+$ acceleration                                                      &lt;dbl&gt; 71.2…
+$ graduation_rate                                                   &lt;dbl&gt; 89.2…
+$ english_learners_proficiency                                      &lt;dbl&gt; 23.1…
+$ number_of_el_students_proficient                                  &lt;chr&gt; "352…
+$ el_growth_pct                                                     &lt;dbl&gt; 62.3…
+$ math_performance_level_1_pct                                      &lt;dbl&gt; 0.0,…
+$ math_performance_students_level_1                                 &lt;chr&gt; "931…
+$ math_performance_level_2_pct                                      &lt;dbl&gt; 11.0…
+$ math_performance_students_level_2                                 &lt;chr&gt; "332…
+$ math_performance_level_3_pct                                      &lt;dbl&gt; 21.0…
+$ math_performance_students_level_3                                 &lt;chr&gt; "612…
+$ math_performance_level_4_pct                                      &lt;dbl&gt; 31.0…
+$ math_performance_students_level_4                                 &lt;chr&gt; "756…
+$ math_performance_level_5_pct                                      &lt;dbl&gt; 11.0…
+$ math_performance_students_level_5                                 &lt;chr&gt; "427…
+$ english_performance_level_1_pct                                   &lt;dbl&gt; 8.8,…
+$ english_performance_students_level_1                              &lt;chr&gt; "199…
+$ english_performance_level_2_pct                                   &lt;dbl&gt; 16.5…
+$ english_performance_students_level_2                              &lt;chr&gt; "375…
+$ english_performance_level_3_pct                                   &lt;dbl&gt; 29.4…
+$ english_performance_students_level_3                              &lt;chr&gt; "670…
+$ english_performance_level_4_pct                                   &lt;dbl&gt; 29.5…
+$ english_performance_students_level_4                              &lt;chr&gt; "672…
+$ english_performance_level_5_pct                                   &lt;dbl&gt; 15.9…
+$ english_performance_students_level_5                              &lt;chr&gt; "362…
+$ science_performance_level_1_pct                                   &lt;dbl&gt; 12.3…
+$ science_performance_students_level_1                              &lt;chr&gt; "125…
+$ science_performance_level_2_pct                                   &lt;dbl&gt; 11.8…
+$ science_performance_students_level_2                              &lt;chr&gt; "119…
+$ science_performance_level_3_pct                                   &lt;dbl&gt; 20.1…
+$ science_performance_students_level_3                              &lt;chr&gt; "205…
+$ science_performance_level_4_pct                                   &lt;dbl&gt; 33.9…
+$ science_performance_students_level_4                              &lt;chr&gt; "346…
+$ science_performance_level_5_pct                                   &lt;dbl&gt; 21.9…
+$ science_performance_students_level_5                              &lt;chr&gt; "223…
+$ math_assessment_participation_pct                                 &lt;dbl&gt; 99.1…
+$ number_of_math_alternate_assessment_participation                 &lt;chr&gt; "414…
+$ math_alternate_assessment_participation_pct                       &lt;dbl&gt; 1.9,…
+$ english_assessment_participation_pct                              &lt;dbl&gt; 98.0…
+$ number_of_english_alternate_assessment_participation              &lt;chr&gt; "423…
+$ english_alternate_assessment_participation_pct                    &lt;dbl&gt; 1.9,…
+$ science_assessment_participation_pct                              &lt;dbl&gt; 98.9…
+$ number_of_science_alternate_assessment_participation              &lt;chr&gt; "189…
+$ science_alternate_assessment_participation_pct                    &lt;dbl&gt; 1.9,…
+$ number_of_teachers                                                &lt;dbl&gt; 3117…
+$ number_of_experienced_teachers                                    &lt;dbl&gt; 2311…
+$ number_of_experienced_teachers_in_high_poverty_schools            &lt;dbl&gt; 5848…
+$ number_of_experienced_teachers_in_low_poverty_schools             &lt;dbl&gt; 8935…
+$ percent_of_experienced_teachers                                   &lt;dbl&gt; 74.1…
+$ percent_of_experienced_teachers_in_high_poverty_schools           &lt;dbl&gt; 67.8…
+$ percent_of_experienced_teachers_in_low_poverty_schools            &lt;dbl&gt; 80.5…
+$ percent_of_experienced_teachers_in_title_i_schools                &lt;dbl&gt; 72.5…
+$ number_of_emergency_provisional_teachers                          &lt;dbl&gt; 942,…
+$ number_of_emergency_provisional_teachers_in_high_poverty_schools  &lt;dbl&gt; 380.…
+$ number_of_emergency_provisional_teachers_in_low_poverty_schools   &lt;dbl&gt; 264.…
+$ percent_of_emergency_provisional_teachers                         &lt;dbl&gt; 3, N…
+$ percent_of_emergency_provisional_teachers_in_high_poverty_schools &lt;dbl&gt; 4.4,…
+$ percent_of_emergency_provisional_teachers_in_low_poverty_schools  &lt;dbl&gt; 2.4,…
+$ percent_of_provisional_teachers_in_title_i_schools                &lt;dbl&gt; 3.3,…
+$ number_of_in_field_teachers                                       &lt;dbl&gt; 3055…
+$ number_of_in_field_teachers_in_high_poverty_schools               &lt;dbl&gt; 8184…
+$ number_of_in_field_teachers_in_low_poverty_schools                &lt;dbl&gt; 1104…
+$ percent_of_in_field_teachers                                      &lt;dbl&gt; 98, …
+$ percent_of_in_field_teachers_in_high_poverty_schools              &lt;dbl&gt; 94.9…
+$ percent_of_in_field_teachers_in_low_poverty_schools               &lt;dbl&gt; 99.5…
+$ percent_of_in_field_teachers_in_title_i_schools                   &lt;dbl&gt; 97.8…
+$ number_of_principals                                              &lt;lgl&gt; NA, …
+$ number_of_experienced_principals                                  &lt;lgl&gt; NA, …
+$ percent_of_experienced_principals                                 &lt;lgl&gt; NA, …
+$ number_of_in_experienced_principals_low_poverty                   &lt;lgl&gt; NA, …
+$ number_of_in_experienced_principals_high_poverty                  &lt;lgl&gt; NA, …
+$ percent_of_in_experienced_principals_high_poverty                 &lt;lgl&gt; NA, …
+$ percent_of_in_experienced_principals_low_poverty                  &lt;lgl&gt; NA, …
+$ number_of_effective_teachers                                      &lt;lgl&gt; NA, …
+$ percent_of_effective_teachers                                     &lt;lgl&gt; NA, …
+$ percent_of_effective_teachers_in_high_poverty_schools             &lt;lgl&gt; NA, …
+$ percent_of_effective_teachers_in_low_poverty_schools              &lt;lgl&gt; NA, …
+$ percent_of_effective_teachers_in_title_i_schools                  &lt;lgl&gt; NA, …
+$ english_learners_excluded                                         &lt;chr&gt; "101…
+$ in_school_suspension_pct                                          &lt;dbl&gt; 10.0…
+$ out_of_school_suspension_pct                                      &lt;dbl&gt; 13.1…
+$ expulsions_pct                                                    &lt;dbl&gt; 5, 5…
+$ incidents_of_violence                                             &lt;lgl&gt; NA, …
+$ percent_chronic_absenteeism_pct                                   &lt;dbl&gt; 27.6…
+$ advanced_course_participation_count                               &lt;lgl&gt; NA, …
+$ percent_of_advanced_course_participation_pct                      &lt;dbl&gt; 64.0…
+$ post_secondary_enrollment_pct                                     &lt;dbl&gt; 63.2…
+$ assessment_naep_4th_grade_math_below_basic                        &lt;dbl&gt; 19, …
+$ assessment_naep_4th_grade_math_basic                              &lt;dbl&gt; 43, …
+$ assessment_naep_4th_grade_math_proficient                         &lt;dbl&gt; 32, …
+$ assessment_naep_4th_grade_math_advanced                           &lt;dbl&gt; 6, 4…
+$ assessment_naep_4th_grade_reading_below_basic                     &lt;dbl&gt; 35, …
+$ assessment_naep_4th_grade_reading_basic                           &lt;dbl&gt; 33, …
+$ assessment_naep_4th_grade_reading_proficient                      &lt;dbl&gt; 25, …
+$ assessment_naep_4th_grade_reading_advanced                        &lt;dbl&gt; 7, 7…
+$ assessment_naep_8th_grade_math_below_basic                        &lt;dbl&gt; 43, …
+$ assessment_naep_8th_grade_math_basic                              &lt;dbl&gt; 35, …
+$ assessment_naep_8th_grade_math_proficient                         &lt;dbl&gt; 17, …
+$ assessment_naep_8th_grade_math_advanced                           &lt;dbl&gt; 5, 5…
+$ assessment_naep_8th_grade_reading_below_basic                     &lt;dbl&gt; 36, …
+$ assessment_naep_8th_grade_reading_basic                           &lt;dbl&gt; 41, …
+$ assessment_naep_8th_grade_reading_proficient                      &lt;dbl&gt; 21, …
+$ assessment_naep_8th_grade_reading_advanced                        &lt;dbl&gt; 2, 2…
+$ preschool_enrollment_pct                                          &lt;dbl&gt; 5, 5…
+$ preschool_enrollment_count                                        &lt;chr&gt; "116…
+$ enrollment                                                        &lt;lgl&gt; NA, …
+$ per_pupil_expenditure                                             &lt;dbl&gt; 1236…
+$ per_pupil_district_level_funding_federal                          &lt;lgl&gt; NA, …
+$ per_pupil_district_level_funding_state_local                      &lt;lgl&gt; NA, …
+$ per_pupil_school_level_funding_federal                            &lt;lgl&gt; NA, …
+$ per_pupil_school_level_funding_state_local                        &lt;lgl&gt; NA, …
+$ per_pupil_exclusions                                              &lt;lgl&gt; NA, …</code></pre>
+</div>
+</div>
+<p>It does look like there are columns that I’d expect to be a number that are actually reading as text, likely because of the &lt;. This will be a problem if I want to do any math, so I’m going to fix it.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># first, finding all the columns with a &lt; and all the values. </span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>clean_data <span class="sc">|&gt;</span> </span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="fu">where</span>(is.character)) <span class="sc">|&gt;</span> </span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="fu">where</span>(<span class="sc">~</span><span class="fu">any</span>(<span class="fu">str_detect</span>(.x, <span class="st">"&lt;"</span>), <span class="at">na.rm=</span><span class="cn">TRUE</span>))) <span class="sc">|&gt;</span> </span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">map</span>(<span class="sc">~</span> <span class="fu">keep</span>(.x, <span class="fu">str_detect</span>(.x, <span class="st">"&lt;"</span>)) <span class="sc">|&gt;</span> <span class="fu">unique</span> ())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>$number_of_el_students_proficient
+[1] "&lt;10"
+
+$math_performance_students_level_1
+[1] "&lt;10"
+
+$math_performance_students_level_2
+[1] "&lt;10"
+
+$math_performance_students_level_3
+[1] "&lt;10"
+
+$math_performance_students_level_4
+[1] "&lt;10"
+
+$math_performance_students_level_5
+[1] "&lt;10"
+
+$english_performance_students_level_1
+[1] "&lt;10"
+
+$english_performance_students_level_2
+[1] "&lt;10"
+
+$english_performance_students_level_3
+[1] "&lt;10"
+
+$english_performance_students_level_4
+[1] "&lt;10"
+
+$english_performance_students_level_5
+[1] "&lt;10"
+
+$science_performance_students_level_1
+[1] "&lt;10"
+
+$science_performance_students_level_2
+[1] "&lt;10"
+
+$science_performance_students_level_3
+[1] "&lt;10"
+
+$science_performance_students_level_4
+[1] "&lt;10"
+
+$science_performance_students_level_5
+[1] "&lt;10"
+
+$number_of_math_alternate_assessment_participation
+[1] "&lt;10"
+
+$number_of_english_alternate_assessment_participation
+[1] "&lt;10"
+
+$number_of_science_alternate_assessment_participation
+[1] "&lt;10"
+
+$english_learners_excluded
+[1] "&lt;10"
+
+$preschool_enrollment_count
+[1] "&lt;10"</code></pre>
+</div>
+</div>
+<p>This tells me it’s just &lt;10 in columns that count the number of students. In that case, I’m going to make &lt;10 into 0, so that I can get total student numbers. I will keep in mind that any sum is “at least X”. I have already checked that there weren’t any columns with “0” as a legitimate value before I changed anything. I used AI to help write the function (x) {} element of this code chunk.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fix_any_less_than_10_column</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>has_less_than <span class="ot">&lt;-</span> <span class="cf">function</span> (x) {</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">is.character</span>(x) <span class="sc">&amp;&amp;</span> <span class="fu">any</span>(<span class="fu">str_detect</span>(x, <span class="st">"&lt;"</span>), <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>clean_data <span class="ot">&lt;-</span> clean_data <span class="sc">|&gt;</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">clean_names</span>()<span class="sc">|&gt;</span> </span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="fu">mutate</span>(</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">across</span>(</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">where</span>(has_less_than), </span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>    <span class="sc">~</span> <span class="fu">case_when</span> (</span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>      <span class="fu">str_detect</span>(.x, <span class="st">"&lt;10"</span>) <span class="sc">~</span> <span class="fl">0.0</span>, </span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>      <span class="cn">TRUE</span> <span class="sc">~</span> <span class="fu">parse_number</span>(.x)</span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(clean_data)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rows: 18,823
+Columns: 131
+$ school_year                                                       &lt;dbl&gt; 2024…
+$ district_number                                                   &lt;dbl&gt; 0, 0…
+$ district_name                                                     &lt;chr&gt; "mis…
+$ school_number                                                     &lt;dbl&gt; 0, 0…
+$ school_name                                                       &lt;chr&gt; "mis…
+$ subgroup                                                          &lt;chr&gt; "all…
+$ grade                                                             &lt;chr&gt; NA, …
+$ type                                                              &lt;chr&gt; "sta…
+$ tsi_csi                                                           &lt;chr&gt; NA, …
+$ tsi_csi_detail_pct                                                &lt;dbl&gt; NA, …
+$ math_proficiency_pct                                              &lt;dbl&gt; 54.5…
+$ math_growth                                                       &lt;dbl&gt; 67.9…
+$ math_growth_lowest_25_percent                                     &lt;dbl&gt; 55.4…
+$ english_proficiency_pct                                           &lt;dbl&gt; 47.6…
+$ english_growth                                                    &lt;dbl&gt; 62.1…
+$ english_growth_lowest_25_percent                                  &lt;dbl&gt; 54.8…
+$ us_history_proficiency                                            &lt;dbl&gt; 69.8…
+$ science_proficiency                                               &lt;dbl&gt; 60.7…
+$ college_career_readiness                                          &lt;dbl&gt; 53.5…
+$ acceleration                                                      &lt;dbl&gt; 71.2…
+$ graduation_rate                                                   &lt;dbl&gt; 89.2…
+$ english_learners_proficiency                                      &lt;dbl&gt; 23.1…
+$ number_of_el_students_proficient                                  &lt;dbl&gt; 3522…
+$ el_growth_pct                                                     &lt;dbl&gt; 62.3…
+$ math_performance_level_1_pct                                      &lt;dbl&gt; 0.0,…
+$ math_performance_students_level_1                                 &lt;dbl&gt; 9319…
+$ math_performance_level_2_pct                                      &lt;dbl&gt; 11.0…
+$ math_performance_students_level_2                                 &lt;dbl&gt; 3329…
+$ math_performance_level_3_pct                                      &lt;dbl&gt; 21.0…
+$ math_performance_students_level_3                                 &lt;dbl&gt; 6126…
+$ math_performance_level_4_pct                                      &lt;dbl&gt; 31.0…
+$ math_performance_students_level_4                                 &lt;dbl&gt; 7567…
+$ math_performance_level_5_pct                                      &lt;dbl&gt; 11.0…
+$ math_performance_students_level_5                                 &lt;dbl&gt; 4279…
+$ english_performance_level_1_pct                                   &lt;dbl&gt; 8.8,…
+$ english_performance_students_level_1                              &lt;dbl&gt; 1995…
+$ english_performance_level_2_pct                                   &lt;dbl&gt; 16.5…
+$ english_performance_students_level_2                              &lt;dbl&gt; 3750…
+$ english_performance_level_3_pct                                   &lt;dbl&gt; 29.4…
+$ english_performance_students_level_3                              &lt;dbl&gt; 6706…
+$ english_performance_level_4_pct                                   &lt;dbl&gt; 29.5…
+$ english_performance_students_level_4                              &lt;dbl&gt; 6720…
+$ english_performance_level_5_pct                                   &lt;dbl&gt; 15.9…
+$ english_performance_students_level_5                              &lt;dbl&gt; 3627…
+$ science_performance_level_1_pct                                   &lt;dbl&gt; 12.3…
+$ science_performance_students_level_1                              &lt;dbl&gt; 1256…
+$ science_performance_level_2_pct                                   &lt;dbl&gt; 11.8…
+$ science_performance_students_level_2                              &lt;dbl&gt; 1199…
+$ science_performance_level_3_pct                                   &lt;dbl&gt; 20.1…
+$ science_performance_students_level_3                              &lt;dbl&gt; 2057…
+$ science_performance_level_4_pct                                   &lt;dbl&gt; 33.9…
+$ science_performance_students_level_4                              &lt;dbl&gt; 3464…
+$ science_performance_level_5_pct                                   &lt;dbl&gt; 21.9…
+$ science_performance_students_level_5                              &lt;dbl&gt; 2237…
+$ math_assessment_participation_pct                                 &lt;dbl&gt; 99.1…
+$ number_of_math_alternate_assessment_participation                 &lt;dbl&gt; 4140…
+$ math_alternate_assessment_participation_pct                       &lt;dbl&gt; 1.9,…
+$ english_assessment_participation_pct                              &lt;dbl&gt; 98.0…
+$ number_of_english_alternate_assessment_participation              &lt;dbl&gt; 4232…
+$ english_alternate_assessment_participation_pct                    &lt;dbl&gt; 1.9,…
+$ science_assessment_participation_pct                              &lt;dbl&gt; 98.9…
+$ number_of_science_alternate_assessment_participation              &lt;dbl&gt; 1897…
+$ science_alternate_assessment_participation_pct                    &lt;dbl&gt; 1.9,…
+$ number_of_teachers                                                &lt;dbl&gt; 3117…
+$ number_of_experienced_teachers                                    &lt;dbl&gt; 2311…
+$ number_of_experienced_teachers_in_high_poverty_schools            &lt;dbl&gt; 5848…
+$ number_of_experienced_teachers_in_low_poverty_schools             &lt;dbl&gt; 8935…
+$ percent_of_experienced_teachers                                   &lt;dbl&gt; 74.1…
+$ percent_of_experienced_teachers_in_high_poverty_schools           &lt;dbl&gt; 67.8…
+$ percent_of_experienced_teachers_in_low_poverty_schools            &lt;dbl&gt; 80.5…
+$ percent_of_experienced_teachers_in_title_i_schools                &lt;dbl&gt; 72.5…
+$ number_of_emergency_provisional_teachers                          &lt;dbl&gt; 942,…
+$ number_of_emergency_provisional_teachers_in_high_poverty_schools  &lt;dbl&gt; 380.…
+$ number_of_emergency_provisional_teachers_in_low_poverty_schools   &lt;dbl&gt; 264.…
+$ percent_of_emergency_provisional_teachers                         &lt;dbl&gt; 3, N…
+$ percent_of_emergency_provisional_teachers_in_high_poverty_schools &lt;dbl&gt; 4.4,…
+$ percent_of_emergency_provisional_teachers_in_low_poverty_schools  &lt;dbl&gt; 2.4,…
+$ percent_of_provisional_teachers_in_title_i_schools                &lt;dbl&gt; 3.3,…
+$ number_of_in_field_teachers                                       &lt;dbl&gt; 3055…
+$ number_of_in_field_teachers_in_high_poverty_schools               &lt;dbl&gt; 8184…
+$ number_of_in_field_teachers_in_low_poverty_schools                &lt;dbl&gt; 1104…
+$ percent_of_in_field_teachers                                      &lt;dbl&gt; 98, …
+$ percent_of_in_field_teachers_in_high_poverty_schools              &lt;dbl&gt; 94.9…
+$ percent_of_in_field_teachers_in_low_poverty_schools               &lt;dbl&gt; 99.5…
+$ percent_of_in_field_teachers_in_title_i_schools                   &lt;dbl&gt; 97.8…
+$ number_of_principals                                              &lt;lgl&gt; NA, …
+$ number_of_experienced_principals                                  &lt;lgl&gt; NA, …
+$ percent_of_experienced_principals                                 &lt;lgl&gt; NA, …
+$ number_of_in_experienced_principals_low_poverty                   &lt;lgl&gt; NA, …
+$ number_of_in_experienced_principals_high_poverty                  &lt;lgl&gt; NA, …
+$ percent_of_in_experienced_principals_high_poverty                 &lt;lgl&gt; NA, …
+$ percent_of_in_experienced_principals_low_poverty                  &lt;lgl&gt; NA, …
+$ number_of_effective_teachers                                      &lt;lgl&gt; NA, …
+$ percent_of_effective_teachers                                     &lt;lgl&gt; NA, …
+$ percent_of_effective_teachers_in_high_poverty_schools             &lt;lgl&gt; NA, …
+$ percent_of_effective_teachers_in_low_poverty_schools              &lt;lgl&gt; NA, …
+$ percent_of_effective_teachers_in_title_i_schools                  &lt;lgl&gt; NA, …
+$ english_learners_excluded                                         &lt;dbl&gt; 1015…
+$ in_school_suspension_pct                                          &lt;dbl&gt; 10.0…
+$ out_of_school_suspension_pct                                      &lt;dbl&gt; 13.1…
+$ expulsions_pct                                                    &lt;dbl&gt; 5, 5…
+$ incidents_of_violence                                             &lt;lgl&gt; NA, …
+$ percent_chronic_absenteeism_pct                                   &lt;dbl&gt; 27.6…
+$ advanced_course_participation_count                               &lt;lgl&gt; NA, …
+$ percent_of_advanced_course_participation_pct                      &lt;dbl&gt; 64.0…
+$ post_secondary_enrollment_pct                                     &lt;dbl&gt; 63.2…
+$ assessment_naep_4th_grade_math_below_basic                        &lt;dbl&gt; 19, …
+$ assessment_naep_4th_grade_math_basic                              &lt;dbl&gt; 43, …
+$ assessment_naep_4th_grade_math_proficient                         &lt;dbl&gt; 32, …
+$ assessment_naep_4th_grade_math_advanced                           &lt;dbl&gt; 6, 4…
+$ assessment_naep_4th_grade_reading_below_basic                     &lt;dbl&gt; 35, …
+$ assessment_naep_4th_grade_reading_basic                           &lt;dbl&gt; 33, …
+$ assessment_naep_4th_grade_reading_proficient                      &lt;dbl&gt; 25, …
+$ assessment_naep_4th_grade_reading_advanced                        &lt;dbl&gt; 7, 7…
+$ assessment_naep_8th_grade_math_below_basic                        &lt;dbl&gt; 43, …
+$ assessment_naep_8th_grade_math_basic                              &lt;dbl&gt; 35, …
+$ assessment_naep_8th_grade_math_proficient                         &lt;dbl&gt; 17, …
+$ assessment_naep_8th_grade_math_advanced                           &lt;dbl&gt; 5, 5…
+$ assessment_naep_8th_grade_reading_below_basic                     &lt;dbl&gt; 36, …
+$ assessment_naep_8th_grade_reading_basic                           &lt;dbl&gt; 41, …
+$ assessment_naep_8th_grade_reading_proficient                      &lt;dbl&gt; 21, …
+$ assessment_naep_8th_grade_reading_advanced                        &lt;dbl&gt; 2, 2…
+$ preschool_enrollment_pct                                          &lt;dbl&gt; 5, 5…
+$ preschool_enrollment_count                                        &lt;dbl&gt; 1163…
+$ enrollment                                                        &lt;lgl&gt; NA, …
+$ per_pupil_expenditure                                             &lt;dbl&gt; 1236…
+$ per_pupil_district_level_funding_federal                          &lt;lgl&gt; NA, …
+$ per_pupil_district_level_funding_state_local                      &lt;lgl&gt; NA, …
+$ per_pupil_school_level_funding_federal                            &lt;lgl&gt; NA, …
+$ per_pupil_school_level_funding_state_local                        &lt;lgl&gt; NA, …
+$ per_pupil_exclusions                                              &lt;lgl&gt; NA, …</code></pre>
+</div>
+</div>
+<p>Now let’s deal with NAs. Some are in text columns and some are in numeric columns. I’m going to leave NAs in numeric columns but include na.rm = TRUE when calculating anything. I’m doing this because I don’t want to make the value something that would mess with math. I’ll have to come back to this and rethink if I want to do a ggplot though.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># getting rid of n/a in text columns.</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>clean_data <span class="ot">&lt;-</span> clean_data <span class="sc">|&gt;</span> </span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span> (</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">across</span>(</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">where</span>(is.character), </span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>    <span class="sc">~</span> <span class="fu">if_else</span> (<span class="fu">is.na</span>(.x) <span class="sc">|</span> .x <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"na"</span>, <span class="st">"n/a"</span>, <span class="st">"n / a"</span>), <span class="st">"none"</span>, .x)</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>  )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>We need a better unique identifer than we have in the raw data. School number seems like it would be a unique identifier, but it’s actually not – there are multiple schools with the same school number. So we need to create one. I’m doing this by creating a new column for district_number-school_number that combine the two.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># creating a unique identifier. </span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>clean_data <span class="ot">&lt;-</span> clean_data <span class="sc">|&gt;</span> </span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span> (</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">unique_school_id =</span> <span class="fu">paste0</span>(district_number, <span class="st">"-"</span>, school_number)</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="co"># just checking it worked </span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>clean_data <span class="sc">|&gt;</span> </span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span> (district_number, school_number, unique_school_id) <span class="sc">|&gt;</span> </span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>(<span class="dv">100</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 100 × 3
+   district_number school_number unique_school_id
+             &lt;dbl&gt;         &lt;dbl&gt; &lt;chr&gt;           
+ 1               0             0 0-0             
+ 2               0             0 0-0             
+ 3               0             0 0-0             
+ 4               0             0 0-0             
+ 5               0             0 0-0             
+ 6               0             0 0-0             
+ 7               0             0 0-0             
+ 8               0             0 0-0             
+ 9               0             0 0-0             
+10               0             0 0-0             
+# ℹ 90 more rows</code></pre>
+</div>
+</div>
+<p>I know at some point, I’m going to want to be able to group by elementary, junior high school, high school. So I’m going to parse the school name to see if it has “elementary”, “junior high school,” and “high school.”</p>
+<p>Please note: there is probably a better way to do this using a separate list of schools. If I were doing this analysis for publication, I’d probably go the route of finding a list of schools at each grade level and joining it with this data using the school ID or school name. That way, we wouldn’t be relying on school names alone, since there are some schools that do not indicate their grade level in the name.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># | label: create_grade_level_column </span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>clean_data <span class="ot">&lt;-</span> clean_data <span class="sc">|&gt;</span> </span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>( </span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">grade_level =</span> <span class="fu">case_when</span> (</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>      <span class="fu">str_detect</span>(school_name, <span class="st">"district"</span>) <span class="sc">~</span> <span class="st">"district"</span>,</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>      <span class="fu">str_detect</span>(school_name, <span class="st">"elementary|primary"</span>) <span class="sc">~</span> <span class="st">"elementary"</span>, </span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>      <span class="fu">str_detect</span>(school_name, <span class="st">"junior high|middle|jr high"</span>) <span class="sc">~</span> <span class="st">"junior high"</span>, </span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>      <span class="fu">str_detect</span>(school_name, <span class="st">"high"</span>) <span class="sc">&amp;</span> <span class="sc">!</span><span class="fu">str_detect</span>(school_name, <span class="st">"junior high"</span>) <span class="sc">~</span> <span class="st">"high"</span>, </span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>      <span class="cn">TRUE</span> <span class="sc">~</span> <span class="st">"unknown"</span></span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>      </span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>    ))</span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>clean_data <span class="sc">|&gt;</span> </span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(school_name, grade_level)<span class="sc">|&gt;</span></span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>(<span class="dv">300</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 300 × 2
+   school_name grade_level
+   &lt;chr&gt;       &lt;chr&gt;      
+ 1 mississippi unknown    
+ 2 mississippi unknown    
+ 3 mississippi unknown    
+ 4 mississippi unknown    
+ 5 mississippi unknown    
+ 6 mississippi unknown    
+ 7 mississippi unknown    
+ 8 mississippi unknown    
+ 9 mississippi unknown    
+10 mississippi unknown    
+# ℹ 290 more rows</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># I just want to double check that schools labeled "unknown" aren't being excluded accidentally from other groups.</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>unknown_grade_level <span class="ot">&lt;-</span> clean_data <span class="sc">|&gt;</span> </span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span> (grade_level <span class="sc">==</span> <span class="st">"unknown"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">distinct</span>(school_name)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># In general throughout this analysis, I am going to want to deal with schools, not district or statewide. So I'm going to create a data frame for that analysis.  </span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>school_level <span class="ot">&lt;-</span> clean_data <span class="sc">|&gt;</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span> (type <span class="sc">==</span> <span class="st">"school"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># But I do want an easy way to look statewide too</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>state_level <span class="ot">&lt;-</span> clean_data <span class="sc">|&gt;</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span> (type <span class="sc">==</span> <span class="st">"state"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<section id="average-proficiency-percent" class="level2">
+<h2 class="anchored" data-anchor-id="average-proficiency-percent">Average proficiency percent</h2>
+<p>I want a way to judge a school’s success at getting students to proficiency across the subjects in this data – math, science and English. This will give me an indicator of students’ overall proficiency at each school. That will be useful when comparing schools or demographics to each other.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># I want to have a column for average_proficiency_pct that uses math_proficiency_pct, english_proficiency_pct and science_proficiency to come up with an average. </span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>school_level <span class="ot">&lt;-</span> school_level <span class="sc">|&gt;</span> </span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">average_proficiency_pct =</span> (math_proficiency_pct <span class="sc">+</span> english_proficiency_pct <span class="sc">+</span> science_proficiency)<span class="sc">/</span><span class="dv">3</span> </span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>  )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>A note about how I’m dealing with NAs here. If there is not a score for one of the three subjects included in the average, R will not produce an average. I’m ok with that for now, but we could approach it differently by having the code calculate the average for the subjects we do have. That would involve a different code chunk that uses the mean() function with na.rm=TRUE, rather than just doing the math manually as I’ve done here. However, I’d want to talk with my editor before making that call. So for now, I’m playing it safe and just calculating the average if we have percent proficiency values for each of the three subjects.</p>
+<p>I would also want to check with a data editor that average proficiency is a good point of comparison here.</p>
+</section>
+<section id="analysis-finding-low-performing-schools" class="level1">
+<h1>Analysis: Finding low-performing schools</h1>
+<section id="schools-with-low-grades-for-all-students" class="level2">
+<h2 class="anchored" data-anchor-id="schools-with-low-grades-for-all-students">Schools with low grades for all students</h2>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># I want to know how many schools are getting Ds and Fs for all students and which schools they are. </span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>d_f_schools_all_students <span class="ot">&lt;-</span> school_level <span class="sc">|&gt;</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span> ( </span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>    subgroup <span class="sc">==</span> <span class="st">"all"</span>,</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>    grade <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"d"</span>, <span class="st">"f"</span>)</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span> </span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span> (unique_school_id, district_name, school_name, grade, grade_level) <span class="sc">|&gt;</span></span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span> (unique_school_id, grade, school_name, district_name, grade_level) <span class="sc">|&gt;</span></span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">distinct</span>(unique_school_id, <span class="at">.keep_all =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span> (d_f_schools_all_students)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 165 × 5
+   unique_school_id district_name                  school_name grade grade_level
+   &lt;chr&gt;            &lt;chr&gt;                          &lt;chr&gt;       &lt;chr&gt; &lt;chr&gt;      
+ 1 1100-2           claiborne county school distr… a. w. wats… d     elementary 
+ 2 1100-4           claiborne county school distr… port gibso… d     junior high
+ 3 1212-4           quitman school district        quitman jr… f     junior high
+ 4 130-21           natchez-adams school district  morgantown… d     elementary 
+ 5 130-44           natchez-adams school district  natchez hi… d     high       
+ 6 130-47           natchez-adams school district  natchez mi… d     junior high
+ 7 1400-8           coahoma county school district coahoma co… f     junior high
+ 8 1420-20          clarksdale municipal school d… kirkpatric… d     unknown    
+ 9 1420-24          clarksdale municipal school d… oakhurst i… d     unknown    
+10 1420-28          clarksdale municipal school d… geo h oliv… d     unknown    
+# ℹ 155 more rows</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">count</span>(d_f_schools_all_students) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 1
+      n
+  &lt;int&gt;
+1   165</code></pre>
+</div>
+</div>
+</section>
+<section id="total-d-f-per-grade-level" class="level2">
+<h2 class="anchored" data-anchor-id="total-d-f-per-grade-level">Total D &amp; F per grade level</h2>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># I want to know how many schools at each level have a D or F.</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>failing_schools_by_grade <span class="ot">&lt;-</span> </span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>d_f_schools_all_students <span class="sc">|&gt;</span></span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a><span class="fu">group_by</span> (grade_level) <span class="sc">|&gt;</span> </span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span> (<span class="at">total_failing_schools =</span> <span class="fu">n_distinct</span>(unique_school_id)) <span class="sc">|&gt;</span> </span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span> (<span class="fu">desc</span>(total_failing_schools))</span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(failing_schools_by_grade)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 2
+  grade_level total_failing_schools
+  &lt;chr&gt;                       &lt;int&gt;
+1 junior high                    63
+2 elementary                     59
+3 unknown                        22
+4 high                           21</code></pre>
+</div>
+</div>
+<p>Please note that if I were to do this for publication, it’s likely there would be fewer unknowns because I would have used a list of schools, as discussed during the cleaning portion of the code.</p>
+<p>Now we want to know the percentage of schools in each grade level that are getting D’s or F’s. AI helped correct my attempt at this a bit.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Percent of elementary schools with D or F</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>elementary_failing_summary <span class="ot">&lt;-</span> school_level <span class="sc">|&gt;</span> </span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span> (</span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>    grade_level <span class="sc">==</span> <span class="st">"elementary"</span>, </span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>    subgroup <span class="sc">==</span> <span class="st">"all"</span></span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span> </span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">total_elementary =</span> <span class="fu">n_distinct</span>(unique_school_id),</span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">failing_elementary =</span> <span class="fu">n_distinct</span> (unique_school_id[<span class="fu">tolower</span>(grade) <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"d"</span>, <span class="st">"f"</span>)])</span>
+<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span> </span>
+<span id="cb27-14"><a href="#cb27-14" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb27-15"><a href="#cb27-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span> (</span>
+<span id="cb27-16"><a href="#cb27-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">percent_failing =</span> (failing_elementary<span class="sc">/</span>total_elementary) <span class="sc">*</span> <span class="dv">100</span> </span>
+<span id="cb27-17"><a href="#cb27-17" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb27-18"><a href="#cb27-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-19"><a href="#cb27-19" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(elementary_failing_summary) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 3
+  total_elementary failing_elementary percent_failing
+             &lt;int&gt;              &lt;int&gt;           &lt;dbl&gt;
+1              395                 59            14.9</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Percent of junior schools with D or F</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>junior_high_failing_summary <span class="ot">&lt;-</span> school_level <span class="sc">|&gt;</span> </span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span> (</span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>    grade_level <span class="sc">==</span> <span class="st">"junior high"</span>, </span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>    subgroup <span class="sc">==</span> <span class="st">"all"</span></span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span> </span>
+<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb29-10"><a href="#cb29-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">total_junior_high =</span> <span class="fu">n_distinct</span>(unique_school_id),</span>
+<span id="cb29-11"><a href="#cb29-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-12"><a href="#cb29-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">failing_junior_high =</span> <span class="fu">n_distinct</span> (unique_school_id[<span class="fu">tolower</span>(grade) <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"d"</span>, <span class="st">"f"</span>)])</span>
+<span id="cb29-13"><a href="#cb29-13" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span> </span>
+<span id="cb29-14"><a href="#cb29-14" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb29-15"><a href="#cb29-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span> (</span>
+<span id="cb29-16"><a href="#cb29-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">percent_failing =</span> (failing_junior_high<span class="sc">/</span>total_junior_high) <span class="sc">*</span> <span class="dv">100</span> </span>
+<span id="cb29-17"><a href="#cb29-17" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb29-18"><a href="#cb29-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-19"><a href="#cb29-19" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(junior_high_failing_summary) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 3
+  total_junior_high failing_junior_high percent_failing
+              &lt;int&gt;               &lt;int&gt;           &lt;dbl&gt;
+1               155                  63            40.6</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Percent of high schools with D or F</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>high_failing_summary <span class="ot">&lt;-</span> school_level <span class="sc">|&gt;</span> </span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span> (</span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>    grade_level <span class="sc">==</span> <span class="st">"high"</span>, </span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a>    subgroup <span class="sc">==</span> <span class="st">"all"</span></span>
+<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span> </span>
+<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">total_high =</span> <span class="fu">n_distinct</span>(unique_school_id),</span>
+<span id="cb31-11"><a href="#cb31-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-12"><a href="#cb31-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">failing_high =</span> <span class="fu">n_distinct</span> (unique_school_id[<span class="fu">tolower</span>(grade) <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"d"</span>, <span class="st">"f"</span>)])</span>
+<span id="cb31-13"><a href="#cb31-13" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span> </span>
+<span id="cb31-14"><a href="#cb31-14" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb31-15"><a href="#cb31-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span> (</span>
+<span id="cb31-16"><a href="#cb31-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">percent_failing =</span> (failing_high<span class="sc">/</span>total_high) <span class="sc">*</span> <span class="dv">100</span> </span>
+<span id="cb31-17"><a href="#cb31-17" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb31-18"><a href="#cb31-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-19"><a href="#cb31-19" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(high_failing_summary) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 3
+  total_high failing_high percent_failing
+       &lt;int&gt;        &lt;int&gt;           &lt;dbl&gt;
+1        196           21            10.7</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Percent of total schools with D or F</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>total_failing_summary <span class="ot">&lt;-</span> school_level <span class="sc">|&gt;</span> </span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span> (</span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>    subgroup <span class="sc">==</span> <span class="st">"all"</span></span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span> </span>
+<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">total_schools_failing =</span> <span class="fu">n_distinct</span>(unique_school_id),</span>
+<span id="cb33-10"><a href="#cb33-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-11"><a href="#cb33-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">failing_schools =</span> <span class="fu">n_distinct</span> (unique_school_id[<span class="fu">tolower</span>(grade) <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"d"</span>, <span class="st">"f"</span>)])</span>
+<span id="cb33-12"><a href="#cb33-12" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span> </span>
+<span id="cb33-13"><a href="#cb33-13" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb33-14"><a href="#cb33-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span> (</span>
+<span id="cb33-15"><a href="#cb33-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">percent_failing =</span> (failing_schools<span class="sc">/</span>total_schools_failing) <span class="sc">*</span> <span class="dv">100</span> </span>
+<span id="cb33-16"><a href="#cb33-16" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb33-17"><a href="#cb33-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-18"><a href="#cb33-18" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(total_failing_summary) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 3
+  total_schools_failing failing_schools percent_failing
+                  &lt;int&gt;           &lt;int&gt;           &lt;dbl&gt;
+1                   855             165            19.3</code></pre>
+</div>
+</div>
+</section>
+<section id="districts-where-all-schools-are-a-d-or-f" class="level2">
+<h2 class="anchored" data-anchor-id="districts-where-all-schools-are-a-d-or-f">Districts where all schools are a D or F</h2>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Districts where all schools have a D or F.</span></span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>worst_districts <span class="ot">&lt;-</span> school_level <span class="sc">|&gt;</span> </span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(</span>
+<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a>    subgroup <span class="sc">==</span> <span class="st">"all"</span>, </span>
+<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a>    grade <span class="sc">!=</span> <span class="st">"none"</span>, </span>
+<span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a>    <span class="sc">!</span><span class="fu">is.na</span>(grade)</span>
+<span id="cb35-8"><a href="#cb35-8" aria-hidden="true" tabindex="-1"></a>  )<span class="sc">|&gt;</span> </span>
+<span id="cb35-9"><a href="#cb35-9" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb35-10"><a href="#cb35-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span> (district_number, district_name)<span class="sc">|&gt;</span></span>
+<span id="cb35-11"><a href="#cb35-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span> (<span class="fu">all</span>(grade <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"d"</span>, <span class="st">"f"</span>)))<span class="sc">|&gt;</span> </span>
+<span id="cb35-12"><a href="#cb35-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">distinct</span> (district_number, district_name)</span>
+<span id="cb35-13"><a href="#cb35-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-14"><a href="#cb35-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(worst_districts)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 8 × 2
+# Groups:   district_number, district_name [8]
+  district_number district_name                            
+            &lt;dbl&gt; &lt;chr&gt;                                    
+1             618 west bolivar consolidated school district
+2            1425 clarksdale collegiate                    
+3            2505 joel e. smilow collegiate                
+4            2515 reimagine prep                           
+5            2525 midtown public charter school            
+6            2535 smilow prep                              
+7            4225 leflore legacy academy                   
+8            8220 yazoo city municipal school district     </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(worst_districts)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 8 × 3
+# Groups:   district_number, district_name [8]
+  district_number district_name                                 n
+            &lt;dbl&gt; &lt;chr&gt;                                     &lt;int&gt;
+1             618 west bolivar consolidated school district     1
+2            1425 clarksdale collegiate                         1
+3            2505 joel e. smilow collegiate                     1
+4            2515 reimagine prep                                1
+5            2525 midtown public charter school                 1
+6            2535 smilow prep                                   1
+7            4225 leflore legacy academy                        1
+8            8220 yazoo city municipal school district          1</code></pre>
+</div>
+</div>
+<p>Note that some of these are schools where the district name and school name are the same and there is only one school in the district. We should not include those. That leaves us with two –yazoo city municipal school district and west bolivar consolidated school district.</p>
+</section>
+<section id="high-schools-with-the-lowest-percentage-of-kids-proficient-in-math-english-and-science-per-type-of-school." class="level2">
+<h2 class="anchored" data-anchor-id="high-schools-with-the-lowest-percentage-of-kids-proficient-in-math-english-and-science-per-type-of-school.">High schools with the lowest percentage of kids proficient in math, english and science per type of school.</h2>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 25 high schools with the lowest math proficiency percents </span></span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>bottom_25_high_math <span class="ot">&lt;-</span> school_level<span class="sc">|&gt;</span> </span>
+<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span> (</span>
+<span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a>    subgroup <span class="sc">==</span> <span class="st">"all"</span>, </span>
+<span id="cb39-6"><a href="#cb39-6" aria-hidden="true" tabindex="-1"></a>    grade_level <span class="sc">==</span> <span class="st">"high"</span>,</span>
+<span id="cb39-7"><a href="#cb39-7" aria-hidden="true" tabindex="-1"></a>    <span class="sc">!</span><span class="fu">is.na</span>(math_proficiency_pct)</span>
+<span id="cb39-8"><a href="#cb39-8" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span> </span>
+<span id="cb39-9"><a href="#cb39-9" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb39-10"><a href="#cb39-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(math_proficiency_pct) <span class="sc">|&gt;</span> </span>
+<span id="cb39-11"><a href="#cb39-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(unique_school_id, district_number, district_name, school_name, grade_level, math_proficiency_pct) <span class="sc">|&gt;</span> </span>
+<span id="cb39-12"><a href="#cb39-12" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb39-13"><a href="#cb39-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_head</span>(<span class="at">n=</span><span class="dv">25</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 25 high schools with the lowest english proficiency percents </span></span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>bottom_25_high_english <span class="ot">&lt;-</span> school_level <span class="sc">|&gt;</span> </span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span> (</span>
+<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a>    subgroup <span class="sc">==</span> <span class="st">"all"</span>, </span>
+<span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a>    grade_level <span class="sc">==</span> <span class="st">"high"</span>,</span>
+<span id="cb40-7"><a href="#cb40-7" aria-hidden="true" tabindex="-1"></a>    <span class="sc">!</span><span class="fu">is.na</span>(english_proficiency_pct)</span>
+<span id="cb40-8"><a href="#cb40-8" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span> </span>
+<span id="cb40-9"><a href="#cb40-9" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb40-10"><a href="#cb40-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(english_proficiency_pct) <span class="sc">|&gt;</span> </span>
+<span id="cb40-11"><a href="#cb40-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(unique_school_id, district_number, district_name, school_name, grade_level, english_proficiency_pct) <span class="sc">|&gt;</span> </span>
+<span id="cb40-12"><a href="#cb40-12" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb40-13"><a href="#cb40-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_head</span>(<span class="at">n=</span><span class="dv">25</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 25 high schools with the lowest science proficiency percents </span></span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>bottom_25_high_science <span class="ot">&lt;-</span> school_level <span class="sc">|&gt;</span> </span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span> (</span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a>    subgroup <span class="sc">==</span> <span class="st">"all"</span>, </span>
+<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a>    grade_level <span class="sc">==</span> <span class="st">"high"</span>, </span>
+<span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a>    <span class="sc">!</span><span class="fu">is.na</span>(science_proficiency)</span>
+<span id="cb41-8"><a href="#cb41-8" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span> </span>
+<span id="cb41-9"><a href="#cb41-9" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb41-10"><a href="#cb41-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(science_proficiency) <span class="sc">|&gt;</span> </span>
+<span id="cb41-11"><a href="#cb41-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(unique_school_id, district_number, district_name, school_name, grade_level, science_proficiency) <span class="sc">|&gt;</span> </span>
+<span id="cb41-12"><a href="#cb41-12" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb41-13"><a href="#cb41-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_head</span>(<span class="at">n=</span><span class="dv">25</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Now I want to know if there are schools on all three lists -- i.e. 25 schools with lowest proficiency scores for each subject. To compare subject lists, I use an inner join.</span></span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>low_proficiency_high_schools <span class="ot">&lt;-</span> bottom_25_high_math <span class="sc">|&gt;</span> </span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">inner_join</span>(bottom_25_high_english, <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"unique_school_id"</span>, <span class="st">"district_number"</span> , <span class="st">"district_name"</span>, <span class="st">"school_name"</span>, <span class="st">"grade_level"</span>)) <span class="sc">|&gt;</span> </span>
+<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">inner_join</span>(bottom_25_high_science, <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"unique_school_id"</span>, <span class="st">"district_number"</span>, <span class="st">"district_name"</span>, <span class="st">"school_name"</span>, <span class="st">"grade_level"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-7"><a href="#cb42-7" aria-hidden="true" tabindex="-1"></a><span class="fu">select</span>(unique_school_id, district_number, district_name, school_name, grade_level, math_proficiency_pct, english_proficiency_pct, science_proficiency)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>This is my indicator that these schools have students who are struggling in all three subjects. That’s a good reason to look at those schools specifically.</p>
+</section>
+<section id="junior-high-schools-with-the-lowest-percentage-of-kids-proficient-in-math-english-and-science-per-type-of-school." class="level2">
+<h2 class="anchored" data-anchor-id="junior-high-schools-with-the-lowest-percentage-of-kids-proficient-in-math-english-and-science-per-type-of-school.">Junior high schools with the lowest percentage of kids proficient in math, english and science per type of school.</h2>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 25 junior high schools with the lowest math proficiency percents </span></span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>bottom_25_junior_high_math <span class="ot">&lt;-</span> school_level <span class="sc">|&gt;</span> </span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span> (</span>
+<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a>    subgroup <span class="sc">==</span> <span class="st">"all"</span>, </span>
+<span id="cb43-6"><a href="#cb43-6" aria-hidden="true" tabindex="-1"></a>    grade_level <span class="sc">==</span> <span class="st">"junior high"</span>,</span>
+<span id="cb43-7"><a href="#cb43-7" aria-hidden="true" tabindex="-1"></a>    <span class="sc">!</span><span class="fu">is.na</span>(math_proficiency_pct)</span>
+<span id="cb43-8"><a href="#cb43-8" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span> </span>
+<span id="cb43-9"><a href="#cb43-9" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb43-10"><a href="#cb43-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(math_proficiency_pct) <span class="sc">|&gt;</span> </span>
+<span id="cb43-11"><a href="#cb43-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(unique_school_id, district_number, district_name, school_name, grade_level, math_proficiency_pct) <span class="sc">|&gt;</span> </span>
+<span id="cb43-12"><a href="#cb43-12" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb43-13"><a href="#cb43-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_head</span>(<span class="at">n=</span><span class="dv">25</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 25 junior high schools with the lowest english proficiency percents </span></span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a>bottom_25_junior_high_english <span class="ot">&lt;-</span> school_level <span class="sc">|&gt;</span> </span>
+<span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span> (</span>
+<span id="cb44-5"><a href="#cb44-5" aria-hidden="true" tabindex="-1"></a>    subgroup <span class="sc">==</span> <span class="st">"all"</span>, </span>
+<span id="cb44-6"><a href="#cb44-6" aria-hidden="true" tabindex="-1"></a>    grade_level <span class="sc">==</span> <span class="st">"junior high"</span>,</span>
+<span id="cb44-7"><a href="#cb44-7" aria-hidden="true" tabindex="-1"></a>    <span class="sc">!</span><span class="fu">is.na</span>(english_proficiency_pct)</span>
+<span id="cb44-8"><a href="#cb44-8" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span> </span>
+<span id="cb44-9"><a href="#cb44-9" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb44-10"><a href="#cb44-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(english_proficiency_pct) <span class="sc">|&gt;</span> </span>
+<span id="cb44-11"><a href="#cb44-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(unique_school_id, district_number, district_name, school_name, grade_level, english_proficiency_pct) <span class="sc">|&gt;</span> </span>
+<span id="cb44-12"><a href="#cb44-12" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb44-13"><a href="#cb44-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_head</span>(<span class="at">n=</span><span class="dv">25</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 25 junior high schools with the lowest science proficiency percents </span></span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>bottom_25_junior_high_science <span class="ot">&lt;-</span> school_level <span class="sc">|&gt;</span> </span>
+<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span> (</span>
+<span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a>    subgroup <span class="sc">==</span> <span class="st">"all"</span>, </span>
+<span id="cb45-6"><a href="#cb45-6" aria-hidden="true" tabindex="-1"></a>    grade_level <span class="sc">==</span> <span class="st">"junior high"</span>,</span>
+<span id="cb45-7"><a href="#cb45-7" aria-hidden="true" tabindex="-1"></a>    <span class="sc">!</span><span class="fu">is.na</span>(science_proficiency)</span>
+<span id="cb45-8"><a href="#cb45-8" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span> </span>
+<span id="cb45-9"><a href="#cb45-9" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb45-10"><a href="#cb45-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(science_proficiency) <span class="sc">|&gt;</span> </span>
+<span id="cb45-11"><a href="#cb45-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(unique_school_id, district_number, district_name, school_name, grade_level, science_proficiency) <span class="sc">|&gt;</span> </span>
+<span id="cb45-12"><a href="#cb45-12" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb45-13"><a href="#cb45-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_head</span>(<span class="at">n=</span><span class="dv">25</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Finding junior high schools on the lists of 25 schools with lowest proficiency scores for all three subjects. Again, using an inner join.</span></span>
+<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a>low_proficiency_junior_high_schools <span class="ot">&lt;-</span> bottom_25_junior_high_math <span class="sc">|&gt;</span> </span>
+<span id="cb46-4"><a href="#cb46-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">inner_join</span>(bottom_25_junior_high_english, <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"unique_school_id"</span>, <span class="st">"district_number"</span> , <span class="st">"district_name"</span>, <span class="st">"school_name"</span>, <span class="st">"grade_level"</span>)) <span class="sc">|&gt;</span> </span>
+<span id="cb46-5"><a href="#cb46-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">inner_join</span>(bottom_25_junior_high_science, <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"unique_school_id"</span>, <span class="st">"district_number"</span>, <span class="st">"district_name"</span>, <span class="st">"school_name"</span>, <span class="st">"grade_level"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb46-6"><a href="#cb46-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-7"><a href="#cb46-7" aria-hidden="true" tabindex="-1"></a><span class="fu">select</span>(unique_school_id, district_number, district_name, school_name, grade_level, math_proficiency_pct, english_proficiency_pct, science_proficiency)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Again, this is an indicator that students at these schools are struggling across subjects. We should look at what’s going on in these schools.</p>
+</section>
+<section id="elementary-schools-with-the-lowest-percentage-of-kids-proficient-in-math-english-and-science-per-type-of-school." class="level2">
+<h2 class="anchored" data-anchor-id="elementary-schools-with-the-lowest-percentage-of-kids-proficient-in-math-english-and-science-per-type-of-school.">Elementary schools with the lowest percentage of kids proficient in math, english and science per type of school.</h2>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 25 elementary schools with the lowest math proficiency percents </span></span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a>bottom_25_elementary_math <span class="ot">&lt;-</span> school_level <span class="sc">|&gt;</span> </span>
+<span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span> (</span>
+<span id="cb47-5"><a href="#cb47-5" aria-hidden="true" tabindex="-1"></a>    subgroup <span class="sc">==</span> <span class="st">"all"</span>, </span>
+<span id="cb47-6"><a href="#cb47-6" aria-hidden="true" tabindex="-1"></a>    grade_level <span class="sc">==</span> <span class="st">"elementary"</span>,</span>
+<span id="cb47-7"><a href="#cb47-7" aria-hidden="true" tabindex="-1"></a>    <span class="sc">!</span><span class="fu">is.na</span>(math_proficiency_pct)</span>
+<span id="cb47-8"><a href="#cb47-8" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span> </span>
+<span id="cb47-9"><a href="#cb47-9" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb47-10"><a href="#cb47-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(math_proficiency_pct) <span class="sc">|&gt;</span> </span>
+<span id="cb47-11"><a href="#cb47-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(unique_school_id, district_number, district_name, school_name, grade_level, math_proficiency_pct) <span class="sc">|&gt;</span> </span>
+<span id="cb47-12"><a href="#cb47-12" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb47-13"><a href="#cb47-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_head</span>(<span class="at">n=</span><span class="dv">25</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 25 elementary schools with the lowest english proficiency percents </span></span>
+<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a>bottom_25_elementary_english <span class="ot">&lt;-</span> school_level <span class="sc">|&gt;</span> </span>
+<span id="cb48-4"><a href="#cb48-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span> (</span>
+<span id="cb48-5"><a href="#cb48-5" aria-hidden="true" tabindex="-1"></a>    subgroup <span class="sc">==</span> <span class="st">"all"</span>, </span>
+<span id="cb48-6"><a href="#cb48-6" aria-hidden="true" tabindex="-1"></a>    grade_level <span class="sc">==</span> <span class="st">"elementary"</span>,</span>
+<span id="cb48-7"><a href="#cb48-7" aria-hidden="true" tabindex="-1"></a>    <span class="sc">!</span><span class="fu">is.na</span>(english_proficiency_pct)</span>
+<span id="cb48-8"><a href="#cb48-8" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span> </span>
+<span id="cb48-9"><a href="#cb48-9" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb48-10"><a href="#cb48-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(english_proficiency_pct) <span class="sc">|&gt;</span> </span>
+<span id="cb48-11"><a href="#cb48-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(unique_school_id, district_number, district_name, school_name, grade_level, english_proficiency_pct) <span class="sc">|&gt;</span> </span>
+<span id="cb48-12"><a href="#cb48-12" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb48-13"><a href="#cb48-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_head</span>(<span class="at">n=</span><span class="dv">25</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 25 elementary schools with the lowest science proficiency percents </span></span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a>bottom_25_elementary_science <span class="ot">&lt;-</span> school_level <span class="sc">|&gt;</span> </span>
+<span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span> (</span>
+<span id="cb49-5"><a href="#cb49-5" aria-hidden="true" tabindex="-1"></a>    subgroup <span class="sc">==</span> <span class="st">"all"</span>, </span>
+<span id="cb49-6"><a href="#cb49-6" aria-hidden="true" tabindex="-1"></a>    grade_level <span class="sc">==</span> <span class="st">"elementary"</span>,</span>
+<span id="cb49-7"><a href="#cb49-7" aria-hidden="true" tabindex="-1"></a>    <span class="sc">!</span><span class="fu">is.na</span>(science_proficiency)</span>
+<span id="cb49-8"><a href="#cb49-8" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span> </span>
+<span id="cb49-9"><a href="#cb49-9" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb49-10"><a href="#cb49-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(science_proficiency) <span class="sc">|&gt;</span> </span>
+<span id="cb49-11"><a href="#cb49-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(unique_school_id, district_number, district_name, school_name, grade_level, science_proficiency) <span class="sc">|&gt;</span> </span>
+<span id="cb49-12"><a href="#cb49-12" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb49-13"><a href="#cb49-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_head</span>(<span class="at">n=</span><span class="dv">25</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Finding elementary schools the lists of 25 schools with lowest proficiency scores for all three subjects. Again, using an inner join.</span></span>
+<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a>low_proficiency_elementary_schools <span class="ot">&lt;-</span> bottom_25_elementary_math <span class="sc">|&gt;</span> </span>
+<span id="cb50-4"><a href="#cb50-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">inner_join</span>(bottom_25_elementary_english, <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"unique_school_id"</span>, <span class="st">"district_number"</span> , <span class="st">"district_name"</span>, <span class="st">"school_name"</span>, <span class="st">"grade_level"</span>)) <span class="sc">|&gt;</span> </span>
+<span id="cb50-5"><a href="#cb50-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">inner_join</span>(bottom_25_elementary_science, <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"unique_school_id"</span>, <span class="st">"district_number"</span>, <span class="st">"district_name"</span>, <span class="st">"school_name"</span>, <span class="st">"grade_level"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb50-6"><a href="#cb50-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb50-7"><a href="#cb50-7" aria-hidden="true" tabindex="-1"></a><span class="fu">select</span>(unique_school_id, district_number, district_name, school_name, grade_level, math_proficiency_pct, english_proficiency_pct, science_proficiency)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Once again, this gives us the schools that are on the list of 25 schools with lowest proficiency scores in all three subjects.</p>
+</section>
+<section id="districts-with-students-struggling-across-schools-and-subjects." class="level2">
+<h2 class="anchored" data-anchor-id="districts-with-students-struggling-across-schools-and-subjects.">Districts with students struggling across schools and subjects.</h2>
+<p>Now I want to know if there are districts with at least one school from high school, junior high and elementary that are on the list of schools that have low proficiency across all three subjects.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="co"># I'm going to do this by first pulling the district names and district numbers from each low_proficiency list, and then doing another inner_join.</span></span>
+<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a>districts_low_proficiency_across_grades <span class="ot">&lt;-</span> low_proficiency_high_schools <span class="sc">|&gt;</span> </span>
+<span id="cb51-4"><a href="#cb51-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">distinct</span>(district_number, district_name) <span class="sc">|&gt;</span> </span>
+<span id="cb51-5"><a href="#cb51-5" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb51-6"><a href="#cb51-6" aria-hidden="true" tabindex="-1"></a><span class="fu">inner_join</span>(low_proficiency_junior_high_schools <span class="sc">|&gt;</span> </span>
+<span id="cb51-7"><a href="#cb51-7" aria-hidden="true" tabindex="-1"></a>          <span class="fu">distinct</span>(district_number, district_name), </span>
+<span id="cb51-8"><a href="#cb51-8" aria-hidden="true" tabindex="-1"></a>          <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"district_number"</span>, <span class="st">"district_name"</span>)</span>
+<span id="cb51-9"><a href="#cb51-9" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span> </span>
+<span id="cb51-10"><a href="#cb51-10" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb51-11"><a href="#cb51-11" aria-hidden="true" tabindex="-1"></a><span class="fu">inner_join</span> (</span>
+<span id="cb51-12"><a href="#cb51-12" aria-hidden="true" tabindex="-1"></a>  low_proficiency_elementary_schools <span class="sc">|&gt;</span> <span class="fu">distinct</span>(district_number, district_name),</span>
+<span id="cb51-13"><a href="#cb51-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"district_number"</span>, <span class="st">"district_name"</span>)</span>
+<span id="cb51-14"><a href="#cb51-14" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>This is a good indicator that we should definitely focus on these three districts. These districts have a school at every level where students are in the bottom 25 schools for proficiency across all three subjects.</p>
+</section>
+</section>
+<section id="disparities" class="level1">
+<h1>Disparities</h1>
+<section id="statewide" class="level2">
+<h2 class="anchored" data-anchor-id="statewide">Statewide</h2>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="co"># I want to be able to calculate the relative risk for students with and without disabilities -- i.e. how much more likely students without disabilities are to score proficient or above, compared to students with disabilities. AI helped come up with a plan for the pivot longer and then pivot wider and debugged my code.</span></span>
+<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a>state_disabilities_relative_risk <span class="ot">&lt;-</span> state_level <span class="sc">|&gt;</span> </span>
+<span id="cb52-4"><a href="#cb52-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span> (subgroup <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"students with disabilities"</span>, <span class="st">"students without disabilities"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb52-5"><a href="#cb52-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(subgroup, math_proficiency_pct, english_proficiency_pct) <span class="sc">|&gt;</span></span>
+<span id="cb52-6"><a href="#cb52-6" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb52-7"><a href="#cb52-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span> (</span>
+<span id="cb52-8"><a href="#cb52-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">cols =</span> <span class="fu">ends_with</span>(<span class="st">"pct"</span>),</span>
+<span id="cb52-9"><a href="#cb52-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">names_to =</span> <span class="st">"subject"</span>, </span>
+<span id="cb52-10"><a href="#cb52-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">values_to =</span> <span class="st">"proficiency"</span></span>
+<span id="cb52-11"><a href="#cb52-11" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb52-12"><a href="#cb52-12" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb52-13"><a href="#cb52-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span> (</span>
+<span id="cb52-14"><a href="#cb52-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">names_from =</span> subgroup, </span>
+<span id="cb52-15"><a href="#cb52-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">values_from =</span> proficiency</span>
+<span id="cb52-16"><a href="#cb52-16" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb52-17"><a href="#cb52-17" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb52-18"><a href="#cb52-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">clean_names</span> ()<span class="sc">|&gt;</span> </span>
+<span id="cb52-19"><a href="#cb52-19" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb52-20"><a href="#cb52-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span> (</span>
+<span id="cb52-21"><a href="#cb52-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">relative_risk =</span> students_without_disabilities<span class="sc">/</span> students_with_disabilities</span>
+<span id="cb52-22"><a href="#cb52-22" aria-hidden="true" tabindex="-1"></a>  ) </span>
+<span id="cb52-23"><a href="#cb52-23" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb52-24"><a href="#cb52-24" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(state_disabilities_relative_risk)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 4
+  subject            students_with_disabi…¹ students_without_dis…² relative_risk
+  &lt;chr&gt;                               &lt;dbl&gt;                  &lt;dbl&gt;         &lt;dbl&gt;
+1 math_proficiency_…                   26.1                   60.2          2.31
+2 english_proficien…                   20.8                   52.9          2.54
+# ℹ abbreviated names: ¹​students_with_disabilities,
+#   ²​students_without_disabilities</code></pre>
+</div>
+</div>
+</section>
+<section id="low-proficiency-for-students-with-disabilities" class="level2">
+<h2 class="anchored" data-anchor-id="low-proficiency-for-students-with-disabilities">Low proficiency for students with disabilities</h2>
+<p>I want to know how many schools in each grade level report that less than half of their students with disabilities are proficient in English.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a>low_english_proficiency_disability_by_grade <span class="ot">&lt;-</span> school_level<span class="sc">|&gt;</span> </span>
+<span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span> (</span>
+<span id="cb54-3"><a href="#cb54-3" aria-hidden="true" tabindex="-1"></a>    subgroup <span class="sc">==</span> <span class="st">"students with disabilities"</span>, </span>
+<span id="cb54-4"><a href="#cb54-4" aria-hidden="true" tabindex="-1"></a>    english_proficiency_pct <span class="sc">&lt;</span> <span class="dv">25</span></span>
+<span id="cb54-5"><a href="#cb54-5" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb54-6"><a href="#cb54-6" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb54-7"><a href="#cb54-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span> (grade_level) <span class="sc">|&gt;</span></span>
+<span id="cb54-8"><a href="#cb54-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb54-9"><a href="#cb54-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">schools_under_25_pct =</span> <span class="fu">n_distinct</span>(unique_school_id)</span>
+<span id="cb54-10"><a href="#cb54-10" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb54-11"><a href="#cb54-11" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb54-12"><a href="#cb54-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(schools_under_25_pct))<span class="sc">|&gt;</span></span>
+<span id="cb54-13"><a href="#cb54-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">adorn_totals</span>(<span class="st">"row"</span>)</span>
+<span id="cb54-14"><a href="#cb54-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb54-15"><a href="#cb54-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb54-16"><a href="#cb54-16" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(low_english_proficiency_disability_by_grade)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> grade_level schools_under_25_pct
+  elementary                  221
+ junior high                  137
+        high                  102
+     unknown                   70
+       Total                  530</code></pre>
+</div>
+</div>
+<p>Total = (530/855)<em>100 = 62% Elementary schools = (221/395)</em>100 = 56%<br>
+Junior high = (137 /155) = 88% High = (102/196) = 52%</p>
+</section>
+<section id="students-with-and-without-disabilities-high-school" class="level2">
+<h2 class="anchored" data-anchor-id="students-with-and-without-disabilities-high-school">Students with and without disabilities – High School</h2>
+<p>I want to know about the schools with the biggest disparities between students with and without disabilities in math, English and science proficiency. Again, we’re going to break this down by the grade level so that we’re comparing like to like.</p>
+<p>To do this, I’m going to pivot_wider so we can compare math scores with and without disabilities per school much more easily.</p>
+<p>I’m focusing here on high school. We could also calculate this for junior high and elementary school.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ranking high schools with by biggest disparities between students with and without disabilities in math. </span></span>
+<span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-3"><a href="#cb56-3" aria-hidden="true" tabindex="-1"></a>math_disability_disparity_high <span class="ot">&lt;-</span> school_level <span class="sc">|&gt;</span> </span>
+<span id="cb56-4"><a href="#cb56-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(</span>
+<span id="cb56-5"><a href="#cb56-5" aria-hidden="true" tabindex="-1"></a>    grade_level <span class="sc">==</span> <span class="st">"high"</span>, </span>
+<span id="cb56-6"><a href="#cb56-6" aria-hidden="true" tabindex="-1"></a>    subgroup <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"students with disabilities"</span>, <span class="st">"students without disabilities"</span>), </span>
+<span id="cb56-7"><a href="#cb56-7" aria-hidden="true" tabindex="-1"></a>    <span class="sc">!</span><span class="fu">is.na</span>(math_proficiency_pct)</span>
+<span id="cb56-8"><a href="#cb56-8" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span> </span>
+<span id="cb56-9"><a href="#cb56-9" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb56-10"><a href="#cb56-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(unique_school_id, district_name, school_name, subgroup, math_proficiency_pct) <span class="sc">|&gt;</span> </span>
+<span id="cb56-11"><a href="#cb56-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span> (</span>
+<span id="cb56-12"><a href="#cb56-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">names_from =</span> subgroup, </span>
+<span id="cb56-13"><a href="#cb56-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">values_from =</span> math_proficiency_pct </span>
+<span id="cb56-14"><a href="#cb56-14" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span> </span>
+<span id="cb56-15"><a href="#cb56-15" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb56-16"><a href="#cb56-16" aria-hidden="true" tabindex="-1"></a>    <span class="fu">clean_names</span>()<span class="sc">|&gt;</span> </span>
+<span id="cb56-17"><a href="#cb56-17" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb56-18"><a href="#cb56-18" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(</span>
+<span id="cb56-19"><a href="#cb56-19" aria-hidden="true" tabindex="-1"></a>      <span class="at">proficiency_gap =</span> students_without_disabilities<span class="sc">-</span>students_with_disabilities</span>
+<span id="cb56-20"><a href="#cb56-20" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span></span>
+<span id="cb56-21"><a href="#cb56-21" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb56-22"><a href="#cb56-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(proficiency_gap))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb57"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ranking high schools with by biggest disparities between students with and without disabilities in english. </span></span>
+<span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb57-3"><a href="#cb57-3" aria-hidden="true" tabindex="-1"></a>english_disability_disparity_high <span class="ot">&lt;-</span> school_level <span class="sc">|&gt;</span> </span>
+<span id="cb57-4"><a href="#cb57-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(</span>
+<span id="cb57-5"><a href="#cb57-5" aria-hidden="true" tabindex="-1"></a>    grade_level <span class="sc">==</span> <span class="st">"high"</span>, </span>
+<span id="cb57-6"><a href="#cb57-6" aria-hidden="true" tabindex="-1"></a>    subgroup <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"students with disabilities"</span>, <span class="st">"students without disabilities"</span>), </span>
+<span id="cb57-7"><a href="#cb57-7" aria-hidden="true" tabindex="-1"></a>    <span class="sc">!</span><span class="fu">is.na</span>(english_proficiency_pct)</span>
+<span id="cb57-8"><a href="#cb57-8" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span> </span>
+<span id="cb57-9"><a href="#cb57-9" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb57-10"><a href="#cb57-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(unique_school_id, district_name, school_name, subgroup, english_proficiency_pct) <span class="sc">|&gt;</span> </span>
+<span id="cb57-11"><a href="#cb57-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span> (</span>
+<span id="cb57-12"><a href="#cb57-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">names_from =</span> subgroup, </span>
+<span id="cb57-13"><a href="#cb57-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">values_from =</span> english_proficiency_pct </span>
+<span id="cb57-14"><a href="#cb57-14" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span> </span>
+<span id="cb57-15"><a href="#cb57-15" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb57-16"><a href="#cb57-16" aria-hidden="true" tabindex="-1"></a>    <span class="fu">clean_names</span>()<span class="sc">|&gt;</span> </span>
+<span id="cb57-17"><a href="#cb57-17" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb57-18"><a href="#cb57-18" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(</span>
+<span id="cb57-19"><a href="#cb57-19" aria-hidden="true" tabindex="-1"></a>      <span class="at">proficiency_gap =</span> students_without_disabilities<span class="sc">-</span>students_with_disabilities</span>
+<span id="cb57-20"><a href="#cb57-20" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span></span>
+<span id="cb57-21"><a href="#cb57-21" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb57-22"><a href="#cb57-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(proficiency_gap))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb58"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ranking high schools with by biggest disparities between students with and without disabilities inscience. </span></span>
+<span id="cb58-2"><a href="#cb58-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb58-3"><a href="#cb58-3" aria-hidden="true" tabindex="-1"></a>science_disability_disparity_high <span class="ot">&lt;-</span> school_level <span class="sc">|&gt;</span> </span>
+<span id="cb58-4"><a href="#cb58-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(</span>
+<span id="cb58-5"><a href="#cb58-5" aria-hidden="true" tabindex="-1"></a>    grade_level <span class="sc">==</span> <span class="st">"high"</span>, </span>
+<span id="cb58-6"><a href="#cb58-6" aria-hidden="true" tabindex="-1"></a>    subgroup <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"students with disabilities"</span>, <span class="st">"students without disabilities"</span>), </span>
+<span id="cb58-7"><a href="#cb58-7" aria-hidden="true" tabindex="-1"></a>    <span class="sc">!</span><span class="fu">is.na</span>(science_proficiency)</span>
+<span id="cb58-8"><a href="#cb58-8" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span> </span>
+<span id="cb58-9"><a href="#cb58-9" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb58-10"><a href="#cb58-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(unique_school_id, district_name, school_name, subgroup, science_proficiency) <span class="sc">|&gt;</span> </span>
+<span id="cb58-11"><a href="#cb58-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span> (</span>
+<span id="cb58-12"><a href="#cb58-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">names_from =</span> subgroup, </span>
+<span id="cb58-13"><a href="#cb58-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">values_from =</span> science_proficiency </span>
+<span id="cb58-14"><a href="#cb58-14" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span> </span>
+<span id="cb58-15"><a href="#cb58-15" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb58-16"><a href="#cb58-16" aria-hidden="true" tabindex="-1"></a>    <span class="fu">clean_names</span>()<span class="sc">|&gt;</span> </span>
+<span id="cb58-17"><a href="#cb58-17" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb58-18"><a href="#cb58-18" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(</span>
+<span id="cb58-19"><a href="#cb58-19" aria-hidden="true" tabindex="-1"></a>      <span class="at">proficiency_gap =</span> students_without_disabilities<span class="sc">-</span>students_with_disabilities</span>
+<span id="cb58-20"><a href="#cb58-20" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span></span>
+<span id="cb58-21"><a href="#cb58-21" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb58-22"><a href="#cb58-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(proficiency_gap))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Now I want a list of the disparities across subjects for all schools, all in one place. That way we can calculate average disparity across subjects and find the worst schools for students with disabilities, compared to their peers across subjects.</p>
+<p>I’m going to use an inner join using unique_school_id.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb59"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a><span class="co"># This will give us a list of the schools that are in the schools with a disparity between students with and without a disability. FYI, before I do this join, I'm going to add the subject to each column, so it's easier to understand which percentage goes with which subject.</span></span>
+<span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb59-3"><a href="#cb59-3" aria-hidden="true" tabindex="-1"></a>worst_high_disability_disparities <span class="ot">&lt;-</span> math_disability_disparity_high <span class="sc">|&gt;</span> </span>
+<span id="cb59-4"><a href="#cb59-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename_with</span> (</span>
+<span id="cb59-5"><a href="#cb59-5" aria-hidden="true" tabindex="-1"></a>    <span class="sc">~</span><span class="fu">paste0</span>(<span class="st">"math_"</span>, .x),</span>
+<span id="cb59-6"><a href="#cb59-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">c</span>(students_with_disabilities, students_without_disabilities, proficiency_gap)</span>
+<span id="cb59-7"><a href="#cb59-7" aria-hidden="true" tabindex="-1"></a>    )<span class="sc">|&gt;</span></span>
+<span id="cb59-8"><a href="#cb59-8" aria-hidden="true" tabindex="-1"></a>   </span>
+<span id="cb59-9"><a href="#cb59-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">inner_join</span>(</span>
+<span id="cb59-10"><a href="#cb59-10" aria-hidden="true" tabindex="-1"></a>    english_disability_disparity_high<span class="sc">|&gt;</span> </span>
+<span id="cb59-11"><a href="#cb59-11" aria-hidden="true" tabindex="-1"></a>      <span class="fu">rename_with</span>(</span>
+<span id="cb59-12"><a href="#cb59-12" aria-hidden="true" tabindex="-1"></a>        <span class="sc">~</span><span class="fu">paste0</span>(<span class="st">"english_"</span>, .x), </span>
+<span id="cb59-13"><a href="#cb59-13" aria-hidden="true" tabindex="-1"></a>        <span class="fu">c</span>(students_with_disabilities, students_without_disabilities, proficiency_gap)),</span>
+<span id="cb59-14"><a href="#cb59-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"unique_school_id"</span>, <span class="st">"district_name"</span>, <span class="st">"school_name"</span>)</span>
+<span id="cb59-15"><a href="#cb59-15" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span> </span>
+<span id="cb59-16"><a href="#cb59-16" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb59-17"><a href="#cb59-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">inner_join</span> (</span>
+<span id="cb59-18"><a href="#cb59-18" aria-hidden="true" tabindex="-1"></a>    science_disability_disparity_high <span class="sc">|&gt;</span></span>
+<span id="cb59-19"><a href="#cb59-19" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rename_with</span>(</span>
+<span id="cb59-20"><a href="#cb59-20" aria-hidden="true" tabindex="-1"></a>        <span class="sc">~</span><span class="fu">paste0</span>(<span class="st">"science_"</span>, .x),</span>
+<span id="cb59-21"><a href="#cb59-21" aria-hidden="true" tabindex="-1"></a>        <span class="fu">c</span>(students_with_disabilities, students_without_disabilities, proficiency_gap)),</span>
+<span id="cb59-22"><a href="#cb59-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"unique_school_id"</span>, <span class="st">"district_name"</span>, <span class="st">"school_name"</span>)</span>
+<span id="cb59-23"><a href="#cb59-23" aria-hidden="true" tabindex="-1"></a>  )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Now let’s calculate the 25 schools with the highest average disparity between students with and without disabilities. These are the schools athat are the worst for students with disabilities in comparison to their peers.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb60"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a><span class="co"># now I want to calculate the average disparity across subjects and find the 25 schools with the worst average disparities.</span></span>
+<span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb60-3"><a href="#cb60-3" aria-hidden="true" tabindex="-1"></a>worst_25_disability_disparity_high <span class="ot">&lt;-</span> </span>
+<span id="cb60-4"><a href="#cb60-4" aria-hidden="true" tabindex="-1"></a>  worst_high_disability_disparities <span class="sc">|&gt;</span></span>
+<span id="cb60-5"><a href="#cb60-5" aria-hidden="true" tabindex="-1"></a><span class="fu">mutate</span> (</span>
+<span id="cb60-6"><a href="#cb60-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">average_disparity =</span> (math_proficiency_gap <span class="sc">+</span> english_proficiency_gap <span class="sc">+</span> science_proficiency_gap)<span class="sc">/</span><span class="dv">3</span></span>
+<span id="cb60-7"><a href="#cb60-7" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span> </span>
+<span id="cb60-8"><a href="#cb60-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb60-9"><a href="#cb60-9" aria-hidden="true" tabindex="-1"></a><span class="fu">arrange</span>(<span class="fu">desc</span>(average_disparity)) <span class="sc">|&gt;</span> </span>
+<span id="cb60-10"><a href="#cb60-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_head</span> (<span class="at">n=</span><span class="dv">25</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>These are the schools that are worst for students with disabilities, compared to their peers.</p>
+<p>Note: this is not necessarily the schools that have the LOWEST proficiency percentages for students with disabilities. It is the schools with the worst scores in comparison with their peers, i.e.&nbsp;the schools where the disparity is the worst.</p>
+<p>North Pontotoc High School is the school with the highest average disparity between the percentage of students with and without disabilities who score proficient or above, averaged for all three subjects. Let’s calculate the relative risk, i.e.&nbsp;how many times more likely a student with disabilities is to score proficient, compared to their peer with disabilities for math.</p>
+<p>Relative risk: (% proficient without disabilities)/ (% proficient with disabilities) = 85.8/ 14.3 = 6</p>
+</section>
+<section id="grades-for-schools-with-high-disability-disparity" class="level2">
+<h2 class="anchored" data-anchor-id="grades-for-schools-with-high-disability-disparity">Grades for schools with high disability disparity</h2>
+<p>Out of curiosity, let’s see what grades these schools have. Grades are given to a school based on the whole student population, so I’m curious if the schools with significant disparities still get good grades. That would point to an interesting accountability question about whether the grading system is masking poor outcomes for disabled students.</p>
+<p>To find that, I’m going to use a left_join using unique_school_id to match the grade to our list of schools with the worst disparities.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb61"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a>worst_25_disability_disparity_high_grades <span class="ot">&lt;-</span> </span>
+<span id="cb61-2"><a href="#cb61-2" aria-hidden="true" tabindex="-1"></a>  worst_25_disability_disparity_high <span class="sc">|&gt;</span> </span>
+<span id="cb61-3"><a href="#cb61-3" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb61-4"><a href="#cb61-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span> (</span>
+<span id="cb61-5"><a href="#cb61-5" aria-hidden="true" tabindex="-1"></a>    clean_data <span class="sc">|&gt;</span> </span>
+<span id="cb61-6"><a href="#cb61-6" aria-hidden="true" tabindex="-1"></a>      <span class="fu">filter</span>(subgroup <span class="sc">==</span> <span class="st">"all"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb61-7"><a href="#cb61-7" aria-hidden="true" tabindex="-1"></a>      <span class="fu">select</span> (unique_school_id, grade), </span>
+<span id="cb61-8"><a href="#cb61-8" aria-hidden="true" tabindex="-1"></a>      </span>
+<span id="cb61-9"><a href="#cb61-9" aria-hidden="true" tabindex="-1"></a>      <span class="at">by =</span> <span class="st">"unique_school_id"</span></span>
+<span id="cb61-10"><a href="#cb61-10" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span> </span>
+<span id="cb61-11"><a href="#cb61-11" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb61-12"><a href="#cb61-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span> (</span>
+<span id="cb61-13"><a href="#cb61-13" aria-hidden="true" tabindex="-1"></a>    unique_school_id, district_name, school_name, grade, average_disparity, <span class="fu">everything</span>()</span>
+<span id="cb61-14"><a href="#cb61-14" aria-hidden="true" tabindex="-1"></a>  )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Wow ok that’s an investigative finding! The schools with the highest disparities for students with disabilities generally receive good overall grades, masking significantly lower proficiency scores for students with disabilities.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb62"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Let's just double check that this applies to individual subjects too. Let's do math, and we could easily do this for English and science.</span></span>
+<span id="cb62-2"><a href="#cb62-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb62-3"><a href="#cb62-3" aria-hidden="true" tabindex="-1"></a>math_disability_disparity_high_grades <span class="ot">&lt;-</span> </span>
+<span id="cb62-4"><a href="#cb62-4" aria-hidden="true" tabindex="-1"></a> math_disability_disparity_high <span class="sc">|&gt;</span> </span>
+<span id="cb62-5"><a href="#cb62-5" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb62-6"><a href="#cb62-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span> (</span>
+<span id="cb62-7"><a href="#cb62-7" aria-hidden="true" tabindex="-1"></a>    clean_data <span class="sc">|&gt;</span> </span>
+<span id="cb62-8"><a href="#cb62-8" aria-hidden="true" tabindex="-1"></a>      <span class="fu">filter</span>(subgroup <span class="sc">==</span> <span class="st">"all"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb62-9"><a href="#cb62-9" aria-hidden="true" tabindex="-1"></a>      <span class="fu">select</span> (unique_school_id, grade), </span>
+<span id="cb62-10"><a href="#cb62-10" aria-hidden="true" tabindex="-1"></a>      </span>
+<span id="cb62-11"><a href="#cb62-11" aria-hidden="true" tabindex="-1"></a>      <span class="at">by =</span> <span class="st">"unique_school_id"</span></span>
+<span id="cb62-12"><a href="#cb62-12" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span> </span>
+<span id="cb62-13"><a href="#cb62-13" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb62-14"><a href="#cb62-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span> (</span>
+<span id="cb62-15"><a href="#cb62-15" aria-hidden="true" tabindex="-1"></a>    unique_school_id, district_name, school_name, grade, proficiency_gap, <span class="fu">everything</span>()</span>
+<span id="cb62-16"><a href="#cb62-16" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb62-17"><a href="#cb62-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb62-18"><a href="#cb62-18" aria-hidden="true" tabindex="-1"></a><span class="fu">arrange</span>(<span class="fu">desc</span>(proficiency_gap)) <span class="sc">|&gt;</span> </span>
+<span id="cb62-19"><a href="#cb62-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_head</span> (<span class="at">n=</span><span class="dv">25</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb63"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Now let's get the percentage of those top 25 that are getting A's or B's.</span></span>
+<span id="cb63-2"><a href="#cb63-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-3"><a href="#cb63-3" aria-hidden="true" tabindex="-1"></a>math_disparity_ab_grades <span class="ot">&lt;-</span> math_disability_disparity_high_grades <span class="sc">|&gt;</span></span>
+<span id="cb63-4"><a href="#cb63-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span> (<span class="at">a_b_count =</span> <span class="fu">sum</span>(<span class="fu">tolower</span>(grade) <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"a"</span>, <span class="st">"b"</span>), <span class="at">na.rm =</span> <span class="cn">TRUE</span>), </span>
+<span id="cb63-5"><a href="#cb63-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">total_schools =</span> <span class="fu">n</span>(),</span>
+<span id="cb63-6"><a href="#cb63-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">a_b_percentage =</span> (a_b_count<span class="sc">/</span>total_schools)<span class="sc">*</span><span class="dv">100</span> </span>
+<span id="cb63-7"><a href="#cb63-7" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb63-8"><a href="#cb63-8" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb63-9"><a href="#cb63-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-10"><a href="#cb63-10" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(math_disparity_ab_grades)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 3
+  a_b_count total_schools a_b_percentage
+      &lt;int&gt;         &lt;int&gt;          &lt;dbl&gt;
+1        24            25             96</code></pre>
+</div>
+</div>
+<p>We could repeat this for junior high and elementary schools and with subjects other than math.</p>
+</section>
+</section>
+<section id="emergency-license-teachers-teachers-out-of-field" class="level1">
+<h1>Emergency License Teachers &amp; Teachers Out Of Field</h1>
+<p>Overarching question: Are high schools with a high percentage of teachers on emergency licenses performing worse, in terms of math, english and science proficiency? What about schools with a low percent of teachers teaching a subject that is out of their field?</p>
+<p>We’re going to use the “percent_of_emergency_provisional_teachers” column and “percent_of_in_field_teachers” column.</p>
+<p>One challenge here: we don’t know which teachers in which subjects have emergency licenses or are out of field. In light of that, we are going to compare these columns to average proficiency percentage column we created earlier that takes the mean of math, science and English proficiency percentages.</p>
+<p>Since we don’t know what subjects teachers out of field or on emergency licenses are in, we’re going to look school-wide, so this average will be helpful.</p>
+<section id="high-schools" class="level2">
+<h2 class="anchored" data-anchor-id="high-schools">High schools</h2>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb65"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb65-1"><a href="#cb65-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Now I want to see just high school</span></span>
+<span id="cb65-2"><a href="#cb65-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb65-3"><a href="#cb65-3" aria-hidden="true" tabindex="-1"></a>high_school_proficiency <span class="ot">&lt;-</span> school_level <span class="sc">|&gt;</span> </span>
+<span id="cb65-4"><a href="#cb65-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span> (</span>
+<span id="cb65-5"><a href="#cb65-5" aria-hidden="true" tabindex="-1"></a>    grade_level <span class="sc">==</span> <span class="st">"high"</span>,</span>
+<span id="cb65-6"><a href="#cb65-6" aria-hidden="true" tabindex="-1"></a>    subgroup <span class="sc">==</span> <span class="st">"all"</span></span>
+<span id="cb65-7"><a href="#cb65-7" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb65-8"><a href="#cb65-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb65-9"><a href="#cb65-9" aria-hidden="true" tabindex="-1"></a><span class="fu">select</span> (</span>
+<span id="cb65-10"><a href="#cb65-10" aria-hidden="true" tabindex="-1"></a>  unique_school_id, district_name, school_name, math_proficiency_pct, english_proficiency_pct, science_proficiency, average_proficiency_pct, <span class="fu">everything</span>()</span>
+<span id="cb65-11"><a href="#cb65-11" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<section id="emergency-provisional-teachers" class="level3">
+<h3 class="anchored" data-anchor-id="emergency-provisional-teachers">Emergency provisional teachers</h3>
+<p>Now I want to know if there’s a relationship between schools with the highest percent_of_emergency_provisional_teachers and the lowest average_proficiency_pct.</p>
+<p>To get that, I’m going to calculate the correlation. Full disclosure: I am familiar with the cor() function in R and have used it before, but it’s been a while, so I ran my code through AI to debug it and make sure I had the syntax right. I also did have to read up a bit to refresh my stats knowledge that’s somewhere in my brain from college to remind me of what correlation coefficients mean, but a quick skim from my data journalism notes helped!</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb66"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculating the correlation between emergency provisional teachers &amp; proficiency</span></span>
+<span id="cb66-2"><a href="#cb66-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-3"><a href="#cb66-3" aria-hidden="true" tabindex="-1"></a>emergency_teacher_proficiency_correlation <span class="ot">&lt;-</span> high_school_proficiency <span class="sc">|&gt;</span> </span>
+<span id="cb66-4"><a href="#cb66-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span> (</span>
+<span id="cb66-5"><a href="#cb66-5" aria-hidden="true" tabindex="-1"></a>    <span class="sc">!</span><span class="fu">is.na</span> (percent_of_emergency_provisional_teachers),</span>
+<span id="cb66-6"><a href="#cb66-6" aria-hidden="true" tabindex="-1"></a>    <span class="sc">!</span><span class="fu">is.na</span> (average_proficiency_pct)</span>
+<span id="cb66-7"><a href="#cb66-7" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb66-8"><a href="#cb66-8" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb66-9"><a href="#cb66-9" aria-hidden="true" tabindex="-1"></a><span class="fu">summarize</span>(</span>
+<span id="cb66-10"><a href="#cb66-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">correlation =</span> <span class="fu">cor</span>(percent_of_emergency_provisional_teachers, average_proficiency_pct)</span>
+<span id="cb66-11"><a href="#cb66-11" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb66-12"><a href="#cb66-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-13"><a href="#cb66-13" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span> (emergency_teacher_proficiency_correlation)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 1
+  correlation
+        &lt;dbl&gt;
+1      -0.132</code></pre>
+</div>
+</div>
+<p>This means there’s a pretty weak but slight negative correlation between the number emergency provisional teachers and overall proficiency.</p>
+<p>Fodder for a future investigation: It would be interesting to break this down by subject. Since we don’t know what subjects emergency provisional teachers are teaching, it make it hard to do a direct comparison to the proficiency percent for that subject. We should try to get those specifics, so we can drill down on the impact in key subjects.</p>
+<p>I could make a scatterplot here using the ggplot2 library. I have done this before in graduate school data journalism courses, but I haven’t used it regularly since. I definitely should, and I have the foundation to perfect my knowledge of it!</p>
+</section>
+<section id="teachers-in-field" class="level3">
+<h3 class="anchored" data-anchor-id="teachers-in-field">Teachers in field</h3>
+<p>Teachers in field means that the teacher is teaching a subject for which they are certified.</p>
+<p>I want to see if there’s a correlation between the number of teachers teaching a subject for which they are certified and the overall proficiency percentages.</p>
+<p>The same caveat exists here that we do not have a breakdown of certified teachers per subject, so we don’t know if there are differences in the percent of teachers certified in a specific subject and how that relates to the proficiency percentages. That is ripe for further examination using other data.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb68"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculating the correlation between emergency provisional teachers &amp; proficiency</span></span>
+<span id="cb68-2"><a href="#cb68-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb68-3"><a href="#cb68-3" aria-hidden="true" tabindex="-1"></a>teacher_in_field_correlation <span class="ot">&lt;-</span> high_school_proficiency <span class="sc">|&gt;</span> </span>
+<span id="cb68-4"><a href="#cb68-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span> (</span>
+<span id="cb68-5"><a href="#cb68-5" aria-hidden="true" tabindex="-1"></a>    <span class="sc">!</span><span class="fu">is.na</span> (percent_of_in_field_teachers),</span>
+<span id="cb68-6"><a href="#cb68-6" aria-hidden="true" tabindex="-1"></a>    <span class="sc">!</span><span class="fu">is.na</span> (average_proficiency_pct)</span>
+<span id="cb68-7"><a href="#cb68-7" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb68-8"><a href="#cb68-8" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb68-9"><a href="#cb68-9" aria-hidden="true" tabindex="-1"></a><span class="fu">summarize</span>(</span>
+<span id="cb68-10"><a href="#cb68-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">correlation =</span> <span class="fu">cor</span>(percent_of_in_field_teachers, average_proficiency_pct)</span>
+<span id="cb68-11"><a href="#cb68-11" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb68-12"><a href="#cb68-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb68-13"><a href="#cb68-13" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span> (teacher_in_field_correlation) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 1
+  correlation
+        &lt;dbl&gt;
+1       0.394</code></pre>
+</div>
+</div>
+<p>This means there is a moderate positive correlation between the percentage of teachers who are credentialed in the field they teach and proficiency percentages.</p>
+<p>Basically, this means that the higher the percentage of teachers credentialed in the field they’re teaching, the higher the proficiency scores.</p>
+</section>
+</section>
+</section>
+<section id="comparisons-and-counting" class="level1">
+<h1>Comparisons and counting</h1>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb70"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a><span class="co"># total schools </span></span>
+<span id="cb70-2"><a href="#cb70-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb70-3"><a href="#cb70-3" aria-hidden="true" tabindex="-1"></a>total_schools_count <span class="ot">&lt;-</span> school_level <span class="sc">|&gt;</span> </span>
+<span id="cb70-4"><a href="#cb70-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span> (<span class="at">total_unique_schools =</span> <span class="fu">n_distinct</span>(unique_school_id))</span>
+<span id="cb70-5"><a href="#cb70-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb70-6"><a href="#cb70-6" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(total_schools_count)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 1
+  total_unique_schools
+                 &lt;int&gt;
+1                  855</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb72"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb72-1"><a href="#cb72-1" aria-hidden="true" tabindex="-1"></a><span class="co"># total elementary</span></span>
+<span id="cb72-2"><a href="#cb72-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb72-3"><a href="#cb72-3" aria-hidden="true" tabindex="-1"></a>total_elementary_count <span class="ot">&lt;-</span> school_level <span class="sc">|&gt;</span> </span>
+<span id="cb72-4"><a href="#cb72-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span> (grade_level <span class="sc">==</span> <span class="st">"elementary"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb72-5"><a href="#cb72-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span> (<span class="at">total_elementary_schools =</span> <span class="fu">n_distinct</span>(unique_school_id))</span>
+<span id="cb72-6"><a href="#cb72-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb72-7"><a href="#cb72-7" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(total_elementary_count)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 1
+  total_elementary_schools
+                     &lt;int&gt;
+1                      395</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb74"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb74-1"><a href="#cb74-1" aria-hidden="true" tabindex="-1"></a><span class="co"># total junior high</span></span>
+<span id="cb74-2"><a href="#cb74-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb74-3"><a href="#cb74-3" aria-hidden="true" tabindex="-1"></a>total_junior_high_count <span class="ot">&lt;-</span> school_level <span class="sc">|&gt;</span> </span>
+<span id="cb74-4"><a href="#cb74-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span> (grade_level <span class="sc">==</span> <span class="st">"junior high"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb74-5"><a href="#cb74-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span> (<span class="at">total_junior_high_schools =</span> <span class="fu">n_distinct</span>(unique_school_id))</span>
+<span id="cb74-6"><a href="#cb74-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb74-7"><a href="#cb74-7" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(total_junior_high_count)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 1
+  total_junior_high_schools
+                      &lt;int&gt;
+1                       155</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb76"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb76-1"><a href="#cb76-1" aria-hidden="true" tabindex="-1"></a><span class="co"># total high</span></span>
+<span id="cb76-2"><a href="#cb76-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb76-3"><a href="#cb76-3" aria-hidden="true" tabindex="-1"></a>total_high_count <span class="ot">&lt;-</span> school_level <span class="sc">|&gt;</span> </span>
+<span id="cb76-4"><a href="#cb76-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span> (grade_level <span class="sc">==</span> <span class="st">"high"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb76-5"><a href="#cb76-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span> (<span class="at">total_high_schools =</span> <span class="fu">n_distinct</span>(unique_school_id))</span>
+<span id="cb76-6"><a href="#cb76-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb76-7"><a href="#cb76-7" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(total_high_count)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 1
+  total_high_schools
+               &lt;int&gt;
+1                196</code></pre>
+</div>
+</div>
+<section id="jackson-public-school-district" class="level2">
+<h2 class="anchored" data-anchor-id="jackson-public-school-district">Jackson Public School District</h2>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb78"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb78-1"><a href="#cb78-1" aria-hidden="true" tabindex="-1"></a><span class="co"># number of elementary schools in Jackson Public School District.</span></span>
+<span id="cb78-2"><a href="#cb78-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb78-3"><a href="#cb78-3" aria-hidden="true" tabindex="-1"></a>jackson_elementary_count <span class="ot">&lt;-</span> school_level <span class="sc">|&gt;</span> </span>
+<span id="cb78-4"><a href="#cb78-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span> (</span>
+<span id="cb78-5"><a href="#cb78-5" aria-hidden="true" tabindex="-1"></a>    district_number <span class="sc">==</span> <span class="st">"2520"</span>, </span>
+<span id="cb78-6"><a href="#cb78-6" aria-hidden="true" tabindex="-1"></a>    grade_level <span class="sc">==</span> <span class="st">"elementary"</span></span>
+<span id="cb78-7"><a href="#cb78-7" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb78-8"><a href="#cb78-8" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb78-9"><a href="#cb78-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span> (</span>
+<span id="cb78-10"><a href="#cb78-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">total_elementary_schools =</span> <span class="fu">n_distinct</span> (unique_school_id)</span>
+<span id="cb78-11"><a href="#cb78-11" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb78-12"><a href="#cb78-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb78-13"><a href="#cb78-13" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(jackson_elementary_count)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 1
+  total_elementary_schools
+                     &lt;int&gt;
+1                       22</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb80"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb80-1"><a href="#cb80-1" aria-hidden="true" tabindex="-1"></a>jackson_junior_high_count <span class="ot">&lt;-</span> school_level <span class="sc">|&gt;</span> </span>
+<span id="cb80-2"><a href="#cb80-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span> (</span>
+<span id="cb80-3"><a href="#cb80-3" aria-hidden="true" tabindex="-1"></a>    district_number <span class="sc">==</span> <span class="st">"2520"</span>, </span>
+<span id="cb80-4"><a href="#cb80-4" aria-hidden="true" tabindex="-1"></a>    grade_level <span class="sc">==</span> <span class="st">"junior high"</span></span>
+<span id="cb80-5"><a href="#cb80-5" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb80-6"><a href="#cb80-6" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb80-7"><a href="#cb80-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span> (</span>
+<span id="cb80-8"><a href="#cb80-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">total_junior_high_schools =</span> <span class="fu">n_distinct</span> (unique_school_id)</span>
+<span id="cb80-9"><a href="#cb80-9" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb80-10"><a href="#cb80-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb80-11"><a href="#cb80-11" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(jackson_junior_high_count)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 1
+  total_junior_high_schools
+                      &lt;int&gt;
+1                         7</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb82"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb82-1"><a href="#cb82-1" aria-hidden="true" tabindex="-1"></a><span class="co"># number of high schools in Jackson Public School District.</span></span>
+<span id="cb82-2"><a href="#cb82-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb82-3"><a href="#cb82-3" aria-hidden="true" tabindex="-1"></a>jackson_high_count <span class="ot">&lt;-</span> school_level <span class="sc">|&gt;</span> </span>
+<span id="cb82-4"><a href="#cb82-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span> (</span>
+<span id="cb82-5"><a href="#cb82-5" aria-hidden="true" tabindex="-1"></a>    district_number <span class="sc">==</span> <span class="st">"2520"</span>, </span>
+<span id="cb82-6"><a href="#cb82-6" aria-hidden="true" tabindex="-1"></a>    grade_level <span class="sc">==</span> <span class="st">"high"</span></span>
+<span id="cb82-7"><a href="#cb82-7" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb82-8"><a href="#cb82-8" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb82-9"><a href="#cb82-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span> (</span>
+<span id="cb82-10"><a href="#cb82-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">total_high_schools =</span> <span class="fu">n_distinct</span> (unique_school_id)</span>
+<span id="cb82-11"><a href="#cb82-11" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb82-12"><a href="#cb82-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb82-13"><a href="#cb82-13" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(jackson_high_count)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 1
+  total_high_schools
+               &lt;int&gt;
+1                  6</code></pre>
+</div>
+</div>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button', {
+    text: function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+  });
+  clipboard.on('success', function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  });
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
